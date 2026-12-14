@@ -1,18 +1,24 @@
 # Umbrella Store
 
-Website for Umbrella Store: game statues, figures, trophies and collectibles. Customers see the products and prices and order on WhatsApp (0751 822 8791).
+Website for Umbrella Store: game statues, figures, trophies, light boxes and collectibles, in Kurdish, Arabic and English. Customers see the products and prices and order on WhatsApp (0751 822 8791).
 
 ## Add a product
 
 1. Upload the product's photo into the `photos` folder (Add file → Upload files).
 2. Open `index.html`, press the pencil (Edit), and find `const PRODUCTS = [`.
-3. Copy the last product line, paste it under it, and change the name, price, category and photo file name.
+3. Copy the last product, paste it under it, and change the details.
 4. Press **Commit changes**. The website updates in about a minute.
 
-Example line:
+Example:
 
 ```js
-{ name: "Leon statue 30 cm", price: 75000, category: "Statues", photo: "leon.jpg", desc: "Resin, 30 cm", inStock: true },
+  { name: "Resident Evil Light Box", name_ku: "لایت بۆکسی رێزیدنت ئیڤڵ", name_ar: "صندوق إضاءة ريزدنت إيفل",
+    price: 15000, oldPrice: 20000, left: 3, category: "Light boxes", photo: "resident-evil-light-box.jpg",
+    desc: "High-quality Resident Evil light box.", desc_ku: "لایت بۆکسی رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "صندوق إضاءة ريزدنت إيفل بجودة عالية.",
+    inStock: true },
 ```
 
-Set `inStock: false` to show a product as sold out. The last line in the list shows first in the shop.
+- `price`: the price now. `oldPrice`: the price before a discount (leave it out if there is no discount; the % off is worked out for you).
+- `left`: how many pieces are left (leave it out to hide it). `inStock: false` shows the product as sold out.
+- `category`: Statues, Figures, Trophies, Light boxes or Collectibles.
+- The last product in the list shows first in the shop.

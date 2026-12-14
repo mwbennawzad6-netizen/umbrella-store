@@ -1,27 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Umbrella Store | Game statues, figures and trophies</title>
-<meta name="description" content="Umbrella Store sells statues, figures and trophies from your favourite games, like Resident Evil. See the prices and order on WhatsApp.">
+<title>Umbrella Store | Game statues, figures, trophies and light boxes</title>
+<meta name="description" content="Umbrella Store sells statues, figures, trophies and light boxes from your favourite games, like Resident Evil. See the prices and order on WhatsApp. English, کوردی, عربي.">
 <meta property="og:title" content="Umbrella Store">
-<meta property="og:description" content="Game statues, figures and trophies. See the prices and order on WhatsApp.">
+<meta property="og:description" content="Game statues, figures, trophies and light boxes. See the prices and order on WhatsApp.">
 <meta property="og:image" content="logo.jpg">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Umbrella Store","description":"Game statues, figures and trophies","telephone":"+964 751 822 8791","openingHours":"Mo-Su 00:00-23:59"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Umbrella Store","description":"Game statues, figures, trophies and light boxes","telephone":"+964 751 822 8791","openingHours":"Mo-Su 00:00-23:59"}</script>
 <style>
-:root{color-scheme:dark;--bg:#08080a;--ink:#eceef2;--mut:#a2a5ae;--card:#131317;--line:#28282f;--red:#e3161f;--hot:#ff4545;--wa:#25d366;--hd:'Russo One',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#08080a;--ink:#eceef2;--mut:#a2a5ae;--card:#131317;--line:#28282f;--red:#e3161f;--hot:#ff4545;--wa:#25d366;--hd:'Russo One','Noto Kufi Arabic',system-ui,sans-serif;--bd:'Barlow','Noto Kufi Arabic',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:17px/1.55 'Barlow',system-ui,sans-serif;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--bd);font-synthesis:none;overflow-x:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),var(--bg)}
+html[dir=rtl] body{line-height:1.75}
 h1,h2,h3{font-family:var(--hd);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+html[dir=rtl] h1,html[dir=rtl] h2{font-weight:700;line-height:1.3}
 .band{padding:clamp(32px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:0;font:700 17px 'Barlow',system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--red);color:#fff;white-space:nowrap;box-shadow:0 0 24px #e3161f55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:0;font:700 17px var(--bd);cursor:pointer;text-decoration:none;background:var(--red);color:#fff;white-space:nowrap;box-shadow:0 0 24px #e3161f55}
 .btn svg{width:22px;height:22px;flex:none}.btn.wab{background:var(--wa);color:#06210f;box-shadow:0 0 22px #25d36644}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.langs{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:#0e0e12}
+.lg{min-height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:700 15px var(--bd);cursor:pointer}
+.lg[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 14px #e3161f66}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 </style>
@@ -32,13 +37,14 @@ html.intro-on{overflow:hidden}
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:radial-gradient(60% 50% at 50% 42%,#3a0507,#08080a 72%);transition:opacity .7s ease,visibility .7s}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#iLogo{position:relative;width:min(62vw,50vh,420px);height:auto;aspect-ratio:1;margin-bottom:12vh;border-radius:50%;box-shadow:0 0 70px #e3161f88;animation:ispin 5s ease-in-out infinite alternate}
+#iLogo{position:relative;width:min(62vw,46vh,420px);height:auto;aspect-ratio:1;margin-bottom:18vh;border-radius:50%;box-shadow:0 0 70px #e3161f88;animation:ispin 5s ease-in-out infinite alternate}
 @keyframes ispin{from{transform:perspective(900px) rotateY(-30deg) rotateX(6deg)}to{transform:perspective(900px) rotateY(30deg) rotateX(-4deg)}}
 #intro.gl #iLogo{display:none}
 #intro.go #iLogo{animation:none;transition:transform 1s cubic-bezier(.6,0,.4,1),opacity 1s;transform:perspective(900px) translateZ(760px) rotateY(360deg);opacity:0}
-.icap{position:absolute;left:0;right:0;bottom:max(6vh,28px);display:grid;justify-items:center;gap:14px;padding:0 16px;text-align:center;pointer-events:none;transition:opacity .3s}
-.icap h2{font-size:clamp(30px,6vw,52px);text-shadow:0 0 26px #e3161fcc}
-#iGo{pointer-events:auto;min-height:52px;padding:0 30px;border-radius:999px;border:2px solid var(--hot);background:var(--red);color:#fff;font:700 18px 'Barlow',system-ui,sans-serif;cursor:pointer;animation:ipulse 1.6s ease-out infinite}
+.icap{position:absolute;left:0;right:0;bottom:max(5vh,24px);display:grid;justify-items:center;gap:14px;padding:0 16px;text-align:center;pointer-events:none;transition:opacity .3s}
+.icap h2{font:clamp(30px,6vw,52px)/1.1 'Russo One',system-ui,sans-serif;text-shadow:0 0 26px #e3161fcc}
+.icap .langs{pointer-events:auto;background:#000a}
+#iGo{pointer-events:auto;min-height:52px;padding:0 30px;border-radius:999px;border:2px solid var(--hot);background:var(--red);color:#fff;font:700 18px var(--bd);cursor:pointer;animation:ipulse 1.6s ease-out infinite}
 @keyframes ipulse{from{box-shadow:0 0 0 0 #e3161faa}to{box-shadow:0 0 0 24px #e3161f00}}
 #intro.go .icap{opacity:0}
 #iFlash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0,#ff4545 32%,#e3161f00 72%)}
@@ -47,23 +53,27 @@ html.intro-on{overflow:hidden}
 .hlogo.land{animation:land 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes land{from{transform:scale(1.7);opacity:0}to{transform:none;opacity:1}}
 </style>
-<div id="intro" role="dialog" aria-label="Welcome to Umbrella Store">
+<div id="intro" role="dialog" aria-label="Umbrella Store">
   <img id="iLogo" src="logo.jpg" alt="Umbrella Store logo" width="420" height="420">
   <div id="iFlash"></div>
-  <div class="icap"><h2 id="iName">Umbrella Store</h2><button id="iGo" type="button">Tap to enter</button></div>
+  <div class="icap"><h2>Umbrella Store</h2>
+    <div class="langs" role="group" aria-label="Language"><button class="lg" type="button" data-lang="ku">کوردی</button><button class="lg" type="button" data-lang="ar">عربي</button><button class="lg" type="button" data-lang="en">English</button></div>
+    <button id="iGo" type="button" data-t="tap">کرتە بکە بۆ چوونە ژوورەوە</button></div>
 </div>
 <script>document.documentElement.classList.add('intro-on')</script>
 
 <style>
-.top{position:relative;z-index:3;padding:14px max(5vw,16px);border-bottom:1px solid #e3161f40;background:#08080acc}
+.top{position:relative;z-index:3;padding:12px max(5vw,16px);border-bottom:1px solid #e3161f40;background:#08080acc}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px;font:22px var(--hd);color:inherit;text-decoration:none}
+.logo{display:flex;align-items:center;gap:12px;font:22px 'Russo One',system-ui,sans-serif;color:inherit;text-decoration:none}
 .logo img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 16px #e3161f66}
-.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}.nav a:hover{color:var(--hot)}
+.navs{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.nav{display:flex;gap:2px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}.nav a:hover{color:var(--hot)}
 </style>
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#top"><img src="logo.jpg" alt="" width="46" height="46"><span class="sname">Umbrella Store</span></a>
-  <nav class="nav"><a href="#shop">Products</a><a href="#visit">Contact</a></nav>
+  <div class="navs"><nav class="nav"><a href="#shop" data-t="products">بەرهەمەکان</a><a href="#visit" data-t="contact">پەیوەندی</a></nav>
+    <div class="langs" role="group" aria-label="Language"><button class="lg" type="button" data-lang="ku">کوردی</button><button class="lg" type="button" data-lang="ar">عربي</button><button class="lg" type="button" data-lang="en">English</button></div></div>
 </div></header>
 
 <style>
@@ -73,9 +83,9 @@ html.intro-on{overflow:hidden}
 @keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
 .hin{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(32px,5vw,64px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .hlogo{width:clamp(250px,40vw,430px);height:auto;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 0 40px #e3161f66)}
-.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:18px 0 20px;color:#d3d6de}
-.hcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(640px,100%);margin-bottom:22px}
-.hc{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:#111115d9;color:var(--ink);font:700 15px/1.2 'Barlow',system-ui,sans-serif;cursor:pointer}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:46ch;margin:18px 0 20px;color:#d3d6de}
+.hcats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:min(760px,100%);margin-bottom:22px}
+.hc{flex:1 1 96px;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:#111115d9;color:var(--ink);font:700 15px/1.25 var(--bd);cursor:pointer}
 .hc svg{width:34px;height:34px;color:var(--hot);filter:drop-shadow(0 0 6px #e3161f99)}.hc:hover{border-color:var(--red);box-shadow:0 0 20px #e3161f44}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(640px,100%)}.acts .btn{flex:1 1 220px}
 </style>
@@ -96,16 +106,11 @@ html.intro-on{overflow:hidden}
     <rect width="1200" height="300" fill="url(#fade)"/>
   </svg>
   <div class="hin">
-    <h1 class="sr"><span class="sname">Umbrella Store</span>: game statues, figures and trophies</h1>
+    <h1 class="sr" data-t="h1">Umbrella Store</h1>
     <img class="hlogo" src="logo.jpg" alt="Umbrella Store logo" width="430" height="430">
-    <p>Statues, figures and trophies from your favourite games, like Resident Evil and more. See the prices here and order in one message on WhatsApp.</p>
-    <div class="hcats">
-      <button class="hc" type="button" data-go="Statues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.6"/><path d="M6.5 14.5c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3z"/><path d="M8.5 14.5h7v3.5h-7zM6 21h12l-1-3H7z"/></svg>Statues</button>
-      <button class="hc" type="button" data-go="Figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 10l4-1.5 4 1.5M9.5 20l2.5-6 2.5 6M7 21h10"/></svg>Figures</button>
-      <button class="hc" type="button" data-go="Trophies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v3M9 16h6v5H9zM7 21h10"/></svg>Trophies</button>
-      <button class="hc" type="button" data-go="Collectibles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Collectibles</button>
-    </div>
-    <div class="acts"><a class="btn" href="#shop">Shop now</a><a class="btn wab wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg>Order on WhatsApp</a></div>
+    <p data-t="heroP"></p>
+    <div class="hcats" id="hcats"></div>
+    <div class="acts"><a class="btn" href="#shop" data-t="shopNow"></a><a class="btn wab wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg><span data-t="orderWa"></span></a></div>
   </div>
 </section>
 
@@ -113,10 +118,10 @@ html.intro-on{overflow:hidden}
 .shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
 .shead h2,.visit h2{font-size:clamp(30px,4vw,44px)}.mut{color:var(--mut);margin:6px 0 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 220px}.tools select{width:auto;flex:0 0 auto}
-input,select{font:16px 'Barlow',system-ui,sans-serif;color:var(--ink);background:#0e0e12;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;width:100%}
+input,select{font:16px var(--bd);color:var(--ink);background:#0e0e12;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;width:100%}
 input:focus,select:focus{border-color:var(--red)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px}
-.chip{flex:none;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px 'Barlow',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip{flex:none;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px var(--bd);cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 16px #e3161f55}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:clamp(12px,2vw,20px)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
@@ -124,20 +129,22 @@ input:focus,select:focus{border-color:var(--red)}
 .pic{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 55%,#e3161f2e,transparent 62%),#0d0d10}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph{width:46%;height:46%;color:var(--hot);filter:drop-shadow(0 0 10px #e3161fa0)}
-.tags{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tag{background:#000c;color:#fff;font:700 13px 'Barlow',system-ui,sans-serif;padding:3px 10px;border-radius:8px;border:1px solid #fff3}
+.tags{position:absolute;top:10px;inset-inline-start:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tag{background:#000c;color:#fff;font:700 13px var(--bd);padding:3px 10px;border-radius:8px;border:1px solid #fff3}
+.tag.sale{background:var(--red);border-color:var(--hot);box-shadow:0 0 12px #e3161f88}.tag.few{background:#ffc93c;color:#111;border:0}
 .out .pic img,.out .ph{opacity:.4}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.cat{font-size:14px;color:var(--mut);font-weight:700}.info h3{font:700 18px/1.25 'Barlow',system-ui,sans-serif}
-.price{font:19px var(--hd);color:var(--hot);margin:auto 0 0;white-space:nowrap}
+.cat{font-size:14px;color:var(--mut);font-weight:700}.info h3{font:700 18px/1.3 var(--bd)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font:19px var(--hd);color:var(--hot);margin:auto 0 0}
+.price span{white-space:nowrap}.price s{font:600 15px var(--bd);color:var(--mut);white-space:nowrap}
 .sk{aspect-ratio:.76;border-radius:16px;background:linear-gradient(90deg,var(--card) 30%,#1d1d23 50%,var(--card) 70%) 0 0/300% 100%;animation:sh 1.4s infinite linear}@keyframes sh{to{background-position:-150% 0}}
 .empty{grid-column:1/-1;text-align:center;padding:32px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 .empty .ph{width:84px;height:84px;margin:0 auto 10px}.empty h3{font-size:24px;margin-bottom:6px}.empty p{color:var(--mut);margin:0 auto 16px;max-width:42ch}
 </style>
 <section class="band" id="shop"><div class="wrap">
-  <div class="shead"><div><h2>Our products</h2><p class="mut" id="count">Loading the shop…</p></div></div>
-  <div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
-    <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
+  <div class="shead"><div><h2 data-t="ourProducts"></h2><p class="mut" id="count"></p></div></div>
+  <div class="tools"><input id="q" type="search" data-tp="search" data-ta="search" autocomplete="off">
+    <select id="sort" data-ta="sortLbl"><option value="new" data-t="sortNew"></option><option value="low" data-t="sortLow"></option><option value="high" data-t="sortHigh"></option><option value="name" data-t="sortName"></option></select></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </div></section>
@@ -147,40 +154,40 @@ input:focus,select:focus{border-color:var(--red)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px;align-items:start}
 .visit p{max-width:46ch;margin:10px 0 18px;color:#d3d6de}
 .vlist{margin:0;display:grid;gap:12px}.vlist div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.vlist dt{font-weight:700;font-size:14px;color:var(--mut)}.vlist dd{margin:2px 0 0;font-size:19px;overflow-wrap:anywhere}
+.vlist dt{font-weight:700;font-size:14px;color:var(--mut)}.vlist dd{margin:2px 0 0;font-size:19px;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
 .foot{padding:22px max(5vw,16px) 96px;text-align:center;color:var(--mut);font-size:14px}
-.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#06210f;font:700 17px 'Barlow',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 26px #0008,0 0 22px #25d36655}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--wa);color:#06210f;font:700 17px var(--bd);text-decoration:none;box-shadow:0 8px 26px #0008,0 0 22px #25d36655}
 .wa svg{width:28px;height:28px}
 </style>
 <section class="band visit" id="visit"><div class="wrap vgrid">
-  <div><h2>Contact the shop</h2><p>Ask about a statue or figure, check if it's in stock or place your order. Send us a message and we'll answer you on WhatsApp.</p>
-    <a class="btn wab wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg>Message us on WhatsApp</a></div>
+  <div><h2 data-t="contactH"></h2><p data-t="contactP"></p>
+    <a class="btn wab wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg><span data-t="msgWa"></span></a></div>
   <dl class="vlist" id="vList"></dl>
 </div></section>
-<footer class="foot">© <span id="yr"></span> <span class="sname">Umbrella Store</span> · Play more. Live better.</footer>
-<a class="wa wa-link" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#fff"/><circle cx="8.3" cy="11" r="1.2" fill="#25d366"/><circle cx="12" cy="11" r="1.2" fill="#25d366"/><circle cx="15.7" cy="11" r="1.2" fill="#25d366"/></svg>WhatsApp</a>
+<footer class="foot">© <span id="yr"></span> <span class="sname">Umbrella Store</span> · <span data-t="slogan"></span></footer>
+<a class="wa wa-link" target="_blank" rel="noopener" data-ta="chatWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="#fff"/><circle cx="8.3" cy="11" r="1.2" fill="#25d366"/><circle cx="12" cy="11" r="1.2" fill="#25d366"/><circle cx="15.7" cy="11" r="1.2" fill="#25d366"/></svg><span data-t="waLbl"></span></a>
 
 <style>
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:20px;padding:0;background:#0f0f13;color:var(--ink);box-shadow:0 30px 80px #000c,0 0 40px #e3161f22}
 dialog::backdrop{background:#000000c0}
-.gal{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 55%,#e3161f33,transparent 62%),#0b0b0e}
+.gal{position:relative;direction:ltr;aspect-ratio:4/3;background:radial-gradient(circle at 50% 55%,#e3161f33,transparent 62%),#0b0b0e}
 .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center}.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.slide .ph{height:46%;width:auto;aspect-ratio:1}
 .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;font-size:22px;cursor:pointer}.gprev{left:10px}.gnext{right:10px}
 .gcount{position:absolute;bottom:10px;right:12px;background:#000b;padding:2px 10px;border-radius:8px;font-size:14px}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}.dh h2{font-size:24px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}.dh h2{font:700 24px/1.3 var(--bd)}
 .x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:inherit;font-size:24px;line-height:1;cursor:pointer}
 .db{padding:16px 20px 22px;display:grid;gap:12px}
-#dPrice{font:28px var(--hd);color:var(--hot);margin:0;white-space:nowrap}
-.stock{font-weight:700;color:#3fd07a}.stock.no{color:var(--mut)}
+#dPrice{font-size:28px;margin:0}#dPrice s{font-size:18px}
+.stock{font-weight:700;color:#3fd07a}.stock.no{color:var(--mut)}.stock.few{color:#ffc93c}
 #dDesc{margin:0;white-space:pre-line;color:#d3d6de}#dDesc:empty{display:none}
 </style>
 <dialog id="dlg" aria-labelledby="dName">
-  <div class="gal"><div class="track" id="track"></div><button class="gbtn gprev" type="button" id="gPrev" aria-label="Previous photo">‹</button><button class="gbtn gnext" type="button" id="gNext" aria-label="Next photo">›</button><span class="gcount" id="gCount"></span></div>
-  <div class="dh"><div><span class="cat" id="dCat"></span><h2 id="dName"></h2></div><button class="x" type="button" id="dClose" aria-label="Close">×</button></div>
+  <div class="gal"><div class="track" id="track"></div><button class="gbtn gprev" type="button" id="gPrev" data-ta="prev">‹</button><button class="gbtn gnext" type="button" id="gNext" data-ta="next">›</button><span class="gcount" id="gCount"></span></div>
+  <div class="dh"><div><span class="cat" id="dCat"></span><h2 id="dName"></h2></div><button class="x" type="button" id="dClose" data-ta="close">×</button></div>
   <div class="db">
-    <p id="dPrice"></p><span class="stock" id="dStock"></span><p id="dDesc"></p>
-    <a class="btn wab" id="dOrder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg><span>Order on WhatsApp</span></a>
+    <p id="dPrice" class="price"></p><span class="stock" id="dStock"></span><p id="dDesc"></p>
+    <a class="btn wab" id="dOrder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg><span></span></a>
   </div>
 </dialog>
 
@@ -191,31 +198,92 @@ const SHOP = {
   whatsapp: "0751 822 8791",
   hours: "24/7",
   address: "",
-  currency: "IQD",
   sheet: ""   // optional: a Google Sheet link goes between the quotes
 };
 
-/* ===== PRODUCTS: to add a product, copy one line, paste it under the last one and change it.
-   photo = the picture's file name inside the "photos" folder.  inStock: false = sold out.
-   The newest product (the last line) shows first in the shop. ===== */
+/* ===== PRODUCTS: to add a product, copy one block, paste it under the last one and change it.
+   price = the price now. oldPrice = the price before a discount (leave it out if there is no discount).
+   left = how many pieces are left (leave it out to hide it). inStock: false = sold out.
+   photo = the picture's file name inside the "photos" folder.
+   name_ku / name_ar and desc_ku / desc_ar = the Kurdish and Arabic text.
+   Categories: Statues, Figures, Trophies, Light boxes, Collectibles.
+   The newest product (the last one) shows first in the shop. ===== */
 const PRODUCTS = [
   { name: "Umbrella", price: 45000, category: "Statues", photo: "umbrella.jpg", desc: "", inStock: true },
+  { name: "Resident Evil Light Box", name_ku: "لایت بۆکسی رێزیدنت ئیڤڵ", name_ar: "صندوق إضاءة ريزدنت إيفل",
+    price: 15000, oldPrice: 20000, left: 3, category: "Light boxes", photo: "resident-evil-light-box.jpg",
+    desc: "High-quality Resident Evil light box.", desc_ku: "لایت بۆکسی رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "صندوق إضاءة ريزدنت إيفل بجودة عالية.",
+    inStock: true },
 ];
 /* ================================================================ */
 {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const low=s=>String(s??'').trim().toLowerCase();
-const CATS=['Statues','Figures','Trophies','Collectibles'];
+const CATS=['Statues','Figures','Trophies','Light boxes','Collectibles'];
 const ICON={
   statue:'<circle cx="12" cy="5.5" r="2.6"/><path d="M6.5 14.5c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3z"/><path d="M8.5 14.5h7v3.5h-7zM6 21h12l-1-3H7z"/>',
   figure:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 10l4-1.5 4 1.5M9.5 20l2.5-6 2.5 6M7 21h10"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v3M9 16h6v5H9zM7 21h10"/>',
+  light:'<rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 13h10M6 20h12M12 3.5v2.5M6 5l1.3 2M18 5l-1.3 2"/>',
   box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'};
-let products=[],ready=false,q='',cat='All',sort='new',cur=null;
+const CATICON={'statues':'statue','figures':'figure','trophies':'trophy','light boxes':'light','collectibles':'box'};
 
-const money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2})+' '+SHOP.currency;
-function kind(p){const t=low(p.category+' '+p.name);return /troph|award|cup|medal/.test(t)?'trophy':/statue|bust|diorama|sculpt/.test(t)?'statue':/figur|action|toy|doll/.test(t)?'figure':'box'}
+const T={
+en:{code:'en',dir:'ltr',num:'en-US',cur:'IQD',titleTail:'Game statues, figures, trophies and light boxes',h1:'Umbrella Store: game statues, figures, trophies and light boxes',
+  products:'Products',contact:'Contact',tap:'Tap to enter',
+  heroP:'Statues, figures, trophies and light boxes from your favourite games, like Resident Evil and more. See the prices here and order in one message on WhatsApp.',
+  shopNow:'Shop now',orderWa:'Order on WhatsApp',ourProducts:'Our products',loading:'Loading the shop…',search:'Search products',sortLbl:'Sort',
+  sortNew:'Newest first',sortLow:'Price: low to high',sortHigh:'Price: high to low',sortName:'Name A–Z',all:'All',
+  cats:{'statues':'Statues','figures':'Figures','trophies':'Trophies','light boxes':'Light boxes','collectibles':'Collectibles'},
+  count:n=>`${n} product${n===1?'':'s'} in the shop`,emptyH:'New products are on the way',emptyP:'Message us on WhatsApp to ask what we have in the shop right now.',
+  noMatch:'Nothing matches your search',noCat:c=>`Nothing in ${c} right now`,askP:'Message us on WhatsApp and ask. We may have it in the shop.',
+  loadErr:'The products could not load right now',loadErrP:'Message us on WhatsApp to see what we have.',
+  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',
+  contactH:'Contact the shop',contactP:"Ask about a statue or a light box, check if it's in stock or place your order. Send us a message and we'll answer you on WhatsApp.",
+  msgWa:'Message us on WhatsApp',waLbl:'WhatsApp',chatWa:'Chat with us on WhatsApp',hoursLbl:'Opening hours',addrLbl:'Address',slogan:'Play more. Live better.',
+  see:n=>`See ${n}`,close:'Close',prev:'Previous photo',next:'Next photo',
+  hello:'Hello! I have a question about your products.',order:(n,p)=>`Hello! I'd like to order: ${n}${p?' ('+p+')':''}`,again:n=>`Hello! Will you have this again: ${n}?`},
+ku:{code:'ckb',dir:'rtl',num:'ar-IQ',cur:'دینار',titleTail:'پەیکەر، فیگەر، جام و لایت بۆکسی یارییەکان',h1:'Umbrella Store: پەیکەر، فیگەر، جام و لایت بۆکسی یارییەکان',
+  products:'بەرهەمەکان',contact:'پەیوەندی',tap:'کرتە بکە بۆ چوونە ژوورەوە',
+  heroP:'پەیکەر، فیگەر، جام و لایت بۆکسی یارییە دڵخوازەکانت، وەک رێزیدنت ئیڤڵ و زیاتر. نرخەکان لێرە ببینە و بە یەک نامە لە واتسئاپ داوای بکە.',
+  shopNow:'ئێستا بکڕە',orderWa:'داواکردن لە واتسئاپ',ourProducts:'بەرهەمەکانمان',loading:'فرۆشگا بار دەبێت…',search:'گەڕان بۆ بەرهەم',sortLbl:'ڕیزکردن',
+  sortNew:'نوێترین سەرەتا',sortLow:'نرخ: کەم بۆ زۆر',sortHigh:'نرخ: زۆر بۆ کەم',sortName:'بەپێی ناو',all:'هەموو',
+  cats:{'statues':'پەیکەر','figures':'فیگەر','trophies':'جام','light boxes':'لایت بۆکس','collectibles':'کۆکراوەکان'},
+  count:n=>`${n} بەرهەم لە فرۆشگادا`,emptyH:'بەرهەمی نوێ بەڕێوەیە',emptyP:'لە واتسئاپ نامەمان بۆ بنێرە و بپرسە ئێستا چیمان هەیە.',
+  noMatch:'هیچ شتێک لەگەڵ گەڕانەکەت ناگونجێت',noCat:c=>`ئێستا هیچ لە ${c} نییە`,askP:'لە واتسئاپ لێمان بپرسە، لەوانەیە لە فرۆشگا هەمانبێت.',
+  loadErr:'ئێستا بەرهەمەکان بار نەبوون',loadErrP:'لە واتسئاپ نامەمان بۆ بنێرە بۆ ئەوەی بزانیت چیمان هەیە.',
+  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',
+  contactH:'پەیوەندی بە فرۆشگاوە بکە',contactP:'پرسیار دەربارەی پەیکەر یان لایت بۆکس بکە، بزانە بەردەستە یان نا، یان داواکارییەکەت بنێرە. نامەمان بۆ بنێرە و لە واتسئاپ وەڵامت دەدەینەوە.',
+  msgWa:'نامە لە واتسئاپ بنێرە',waLbl:'واتسئاپ',chatWa:'لە واتسئاپ قسەمان لەگەڵ بکە',hoursLbl:'کاتی کارکردن',addrLbl:'ناونیشان',slogan:'زیاتر یاری بکە. باشتر بژی.',
+  see:n=>`بینینی ${n}`,close:'داخستن',prev:'وێنەی پێشوو',next:'وێنەی دواتر',
+  hello:'سڵاو! پرسیارێکم هەیە دەربارەی بەرهەمەکانتان.',order:(n,p)=>`سڵاو! دەمەوێت ئەمە داوا بکەم: ${n}${p?' ('+p+')':''}`,again:n=>`سڵاو! ئەمە دووبارە دێتەوە؟ ${n}`},
+ar:{code:'ar',dir:'rtl',num:'ar-IQ',cur:'د.ع',titleTail:'تماثيل ومجسمات وكؤوس وصناديق إضاءة للألعاب',h1:'Umbrella Store: تماثيل ومجسمات وكؤوس وصناديق إضاءة للألعاب',
+  products:'المنتجات',contact:'تواصل معنا',tap:'اضغط للدخول',
+  heroP:'تماثيل ومجسمات وكؤوس وصناديق إضاءة من ألعابك المفضلة مثل ريزدنت إيفل وغيرها. شاهد الأسعار هنا واطلب برسالة واحدة على واتساب.',
+  shopNow:'تسوّق الآن',orderWa:'اطلب عبر واتساب',ourProducts:'منتجاتنا',loading:'جارٍ تحميل المتجر…',search:'ابحث عن منتج',sortLbl:'الترتيب',
+  sortNew:'الأحدث أولاً',sortLow:'السعر: من الأقل للأعلى',sortHigh:'السعر: من الأعلى للأقل',sortName:'حسب الاسم',all:'الكل',
+  cats:{'statues':'تماثيل','figures':'مجسمات','trophies':'كؤوس','light boxes':'صناديق إضاءة','collectibles':'مقتنيات'},
+  count:n=>`عدد المنتجات في المتجر: ${n}`,emptyH:'منتجات جديدة قادمة قريباً',emptyP:'راسلنا على واتساب لتعرف ما المتوفر حالياً.',
+  noMatch:'لا توجد نتائج لبحثك',noCat:c=>`لا يوجد شيء في ${c} حالياً`,askP:'اسألنا على واتساب، قد يكون متوفراً في المتجر.',
+  loadErr:'تعذّر تحميل المنتجات الآن',loadErrP:'راسلنا على واتساب لتعرف ما لدينا.',
+  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',
+  contactH:'تواصل مع المتجر',contactP:'اسأل عن تمثال أو صندوق إضاءة، تأكد من توفره أو اطلب الآن. أرسل لنا رسالة وسنرد عليك عبر واتساب.',
+  msgWa:'راسلنا على واتساب',waLbl:'واتساب',chatWa:'تحدث معنا على واتساب',hoursLbl:'أوقات العمل',addrLbl:'العنوان',slogan:'العب أكثر. عش أفضل.',
+  see:n=>`عرض ${n}`,close:'إغلاق',prev:'الصورة السابقة',next:'الصورة التالية',
+  hello:'مرحباً! لدي سؤال عن منتجاتكم.',order:(n,p)=>`مرحباً! أود طلب: ${n}${p?' ('+p+')':''}`,again:n=>`مرحباً! هل سيتوفر هذا مجدداً: ${n}؟`}
+};
+let lang=(()=>{try{const s=localStorage.getItem('us-lang');if(T[s])return s}catch(_){}const n=(navigator.languages||[navigator.language||'']).join(' ').toLowerCase();return /(^|\s)ar/.test(n)?'ar':'ku'})();
+let products=[],ready=false,loadMsg='',q='',cat='All',sort='new',cur=null;
+const L=()=>T[lang];
+const fmt=n=>Number(n).toLocaleString(L().num,{maximumFractionDigits:2});
+const money=n=>fmt(n)+' '+L().cur;
+const catName=c=>L().cats[low(c)]||c;
+const nameOf=p=>p.names[lang]||p.names.en;
+const descOf=p=>p.descs[lang]||p.descs.en;
+const isOut=p=>p.out||p.left===0;
+const pct=p=>p.oldPrice>p.price&&p.price>0?Math.round((1-p.price/p.oldPrice)*100):0;
+function kind(p){const c=CATICON[low(p.category)];if(c)return c;const t=low(p.category+' '+p.names.en);return /troph|award|cup|medal/.test(t)?'trophy':/light|lamp|neon/.test(t)?'light':/statue|bust|diorama|sculpt/.test(t)?'statue':/figur|action|toy|doll/.test(t)?'figure':'box'}
 const ico=k=>`<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.box}</svg>`;
 function waLink(text){let d=String(SHOP.whatsapp).replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='964'+d.slice(1);return'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'')}
 function photoURL(u){
@@ -226,96 +294,111 @@ function photoURL(u){
   if(/^[\w .-]+\.(jpe?g|png|webp|gif)$/i.test(u))return'photos/'+encodeURIComponent(u);
   return'';
 }
-const pic=p=>p.photos[0]?`<img src="${esc(p.photos[0])}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p));
+const pic=p=>p.photos[0]?`<img src="${esc(p.photos[0])}" alt="${esc(nameOf(p))}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p));
+const priceHTML=p=>p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`;
 
-function setupShop(){
-  document.title=SHOP.name+' | Game statues, figures and trophies';
+function applyText(){
+  const t=L();root.lang=t.code;root.dir=t.dir;
+  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $$('[data-tp]').forEach(e=>e.placeholder=t[e.dataset.tp]);
+  $$('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.title=SHOP.name+' | '+t.titleTail;
+  $('#hcats').innerHTML=CATS.map(c=>`<button class="hc" type="button" data-go="${esc(c)}">${ico(CATICON[low(c)])}${esc(catName(c))}</button>`).join('');
   $$('.sname').forEach(e=>e.textContent=SHOP.name);
-  const wa=waLink('Hello! I have a question about your products.');
-  $$('.wa-link').forEach(a=>{a.hidden=!wa;if(wa)a.href=wa});
-  const rows=[['WhatsApp',SHOP.whatsapp],['Opening hours',SHOP.hours],['Address',SHOP.address]].filter(r=>r[1]);
-  $('#vList').innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const wa=waLink(t.hello);$$('.wa-link').forEach(a=>{a.hidden=!wa;if(wa)a.href=wa});
+  const rows=[[t.waLbl,SHOP.whatsapp],[t.hoursLbl,SHOP.hours],[t.addrLbl,SHOP.address]].filter(r=>r[1]);
+  $('#vList').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#yr').textContent=new Date().getFullYear();
+}
+function setLang(l){
+  if(!T[l])return;lang=l;try{localStorage.setItem('us-lang',l)}catch(_){}
+  applyText();render();if(cur&&$('#dlg').open)openView(cur.row);
 }
 
 function render(){
+  const t=L();
   const extra=[...new Set(products.map(p=>p.category).filter(c=>c&&!CATS.some(k=>low(k)===low(c))))].sort((a,b)=>a.localeCompare(b));
-  $('#chips').innerHTML=['All',...CATS,...extra].map(c=>`<button type="button" class="chip${low(c)===low(cat)?' on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-  if(!ready)return;
-  const g=$('#grid'),n=products.length;
-  $('#count').textContent=n?`${n} product${n===1?'':'s'} in the shop`:'';
-  if(!n){g.innerHTML=`<div class="empty">${ico('statue')}<h3>New products are on the way</h3><p>Message us on WhatsApp to ask what we have in the shop right now.</p></div>`;return}
-  const t=low(q);
-  const by={new:(a,b)=>b.row-a.row,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>a.name.localeCompare(b.name)}[sort];
-  const list=products.filter(p=>(cat==='All'||low(p.category)===low(cat))&&(!t||low(p.name+' '+p.category+' '+p.desc).includes(t))).sort(by);
-  if(!list.length){g.innerHTML=`<div class="empty"><h3>${t?'Nothing matches your search':'Nothing in '+esc(cat)+' right now'}</h3><p>Message us on WhatsApp and ask. We may have it in the shop.</p></div>`;return}
-  g.innerHTML=list.map(p=>`<article class="card${p.out?' out':''}">
-    <button class="pic" type="button" data-open="${p.row}" aria-label="See ${esc(p.name)}">${pic(p)}${p.out?'<span class="tags"><span class="tag">Sold out</span></span>':''}</button>
-    <div class="info">${p.category?`<span class="cat">${esc(p.category)}</span>`:''}<h3>${esc(p.name)}</h3><p class="price">${p.price>0?esc(money(p.price)):'Ask for price'}</p></div></article>`).join('');
+  $('#chips').innerHTML=['All',...CATS,...extra].map(c=>`<button type="button" class="chip${low(c)===low(cat)?' on':''}" data-cat="${esc(c)}">${esc(c==='All'?t.all:catName(c))}</button>`).join('');
+  const g=$('#grid');
+  if(!ready){$('#count').textContent=t.loading;return}
+  if(loadMsg){$('#count').textContent='';g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.loadErr)}</h3><p>${esc(t.loadErrP)}</p></div>`;return}
+  const n=products.length;
+  $('#count').textContent=n?t.count(fmt(n)):'';
+  if(!n){g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.emptyH)}</h3><p>${esc(t.emptyP)}</p></div>`;return}
+  const s=low(q);
+  const by={new:(a,b)=>b.row-a.row,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>nameOf(a).localeCompare(nameOf(b))}[sort];
+  const list=products.filter(p=>(cat==='All'||low(p.category)===low(cat))&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort(by);
+  if(!list.length){g.innerHTML=`<div class="empty"><h3>${esc(s?t.noMatch:t.noCat(catName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
+  g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p);return `<article class="card${out?' out':''}">
+    <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
+    <div class="info">${p.category?`<span class="cat">${esc(catName(p.category))}</span>`:''}<h3>${esc(nm)}</h3><p class="price">${priceHTML(p)}</p></div></article>`}).join('');
 }
 
 function openView(row){
-  const p=products.find(x=>x.row===row);if(!p)return;cur=p;
-  const tr=$('#track');tr.innerHTML=(p.photos.length?p.photos.map(u=>`<div class="slide"><img src="${esc(u)}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></div>`):[`<div class="slide">${ico(kind(p))}</div>`]).join('');
+  const p=products.find(x=>x.row===row);if(!p)return;cur=p;const t=L(),nm=nameOf(p),out=isOut(p);
+  const tr=$('#track');tr.innerHTML=(p.photos.length?p.photos.map(u=>`<div class="slide"><img src="${esc(u)}" alt="${esc(nm)}" referrerpolicy="no-referrer"></div>`):[`<div class="slide">${ico(kind(p))}</div>`]).join('');
   tr.scrollLeft=0;const many=p.photos.length>1;$('#gPrev').hidden=$('#gNext').hidden=$('#gCount').hidden=!many;count();
-  $('#dCat').textContent=p.category;$('#dName').textContent=p.name;$('#dPrice').textContent=p.price>0?money(p.price):'Ask for price';
-  $('#dStock').textContent=p.out?'Sold out right now':'In stock';$('#dStock').className='stock'+(p.out?' no':'');
-  $('#dDesc').textContent=p.desc;
-  const a=$('#dOrder'),wa=waLink(p.out?`Hello! Will you have this again: ${p.name}?`:`Hello! I'd like to order: ${p.name}${p.price>0?' ('+money(p.price)+')':''}`);
-  a.hidden=!wa;if(wa)a.href=wa;a.querySelector('span').textContent=p.out?'Ask on WhatsApp':'Order on WhatsApp';
-  $('#dlg').showModal();
+  $('#dCat').textContent=catName(p.category);$('#dName').textContent=nm;$('#dPrice').innerHTML=priceHTML(p);
+  $('#dStock').textContent=out?t.soldOutNow:p.left>0?t.left(fmt(p.left)):t.inStock;$('#dStock').className='stock'+(out?' no':p.left>0?' few':'');
+  $('#dDesc').textContent=descOf(p);
+  const a=$('#dOrder'),wa=waLink(out?t.again(nm):t.order(nm,p.price>0?money(p.price):''));
+  a.hidden=!wa;if(wa)a.href=wa;a.querySelector('span').textContent=out?t.askWa:t.orderWa;
+  if(!$('#dlg').open)$('#dlg').showModal();
 }
 function count(){const tr=$('#track'),n=tr.children.length,i=Math.round(tr.scrollLeft/(tr.clientWidth||1));$('#gCount').textContent=`${Math.min(i+1,n)} / ${n}`}
 function go(d){const tr=$('#track');tr.scrollTo({left:tr.scrollLeft+d*tr.clientWidth,behavior:'smooth'})}
 
+function item(i,o){
+  const name=String(o.name||'').trim();if(!name)return null;
+  const num=v=>typeof v==='number'?v:Number(String(v??'').replace(/[^\d.]/g,''))||0;
+  const lft=o.left===undefined||o.left===null||String(o.left).trim()===''?null:num(o.left);
+  const names={en:name,ku:String(o.name_ku||'').trim(),ar:String(o.name_ar||'').trim()},descs={en:String(o.desc||'').trim(),ku:String(o.desc_ku||'').trim(),ar:String(o.desc_ar||'').trim()};
+  return{row:i,names,descs,price:num(o.price),oldPrice:num(o.oldPrice),left:lft,category:String(o.category||'').trim(),out:o.inStock===false,
+    photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+o.category)};
+}
+function builtIn(){return(Array.isArray(PRODUCTS)?PRODUCTS:[]).map((p,i)=>p?item(i,p):null).filter(Boolean)}
 function parse(res){
   if(!res||res.status==='error'||!res.table)throw new Error('bad sheet');
   let labels=res.table.cols.map(c=>low(c.label)),rows=res.table.rows||[];
   const val=c=>c==null?'':(c.v==null?'':c.v);
   if(labels.every(l=>!l)&&rows.length){labels=rows[0].c.map(c=>low(val(c)));rows=rows.slice(1)}
-  const col=keys=>labels.findIndex(l=>keys.some(k=>l===k||l.startsWith(k)));
-  const ix={name:col(['name','product']),price:col(['price']),cat:col(['category','type']),photo:col(['photo','image','picture','pic']),desc:col(['description','details','info']),stock:col(['in stock','stock','available'])};
+  const col=keys=>labels.findIndex(l=>keys.some(k=>l===k));
+  const ix={name:col(['name','product']),name_ku:col(['name ku','kurdish name']),name_ar:col(['name ar','arabic name']),price:col(['price']),oldPrice:col(['old price','was']),left:col(['left','quantity','qty']),
+    category:col(['category','type']),photo:col(['photo','image','picture']),desc:col(['description','desc']),desc_ku:col(['desc ku','description ku']),desc_ar:col(['desc ar','description ar']),stock:col(['in stock','stock','available'])};
   if(ix.name<0)ix.name=0;
-  return rows.map((r,i)=>{
-    const g=k=>ix[k]<0?'':val(r.c[ix[k]]);
-    const name=String(g('name')).trim();if(!name)return null;
-    let price=g('price');price=typeof price==='number'?price:Number(String(price).replace(/[^\d.]/g,''))||0;
-    const s=g('stock'),out=s===false||/^(no|sold|0|false|نا|نەخێر|لا|نەماوە)/i.test(String(s).trim());
-    return{row:i,name,price,category:String(g('cat')).trim(),desc:String(g('desc')).trim(),out,photos:String(g('photo')).split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8)};
-  }).filter(Boolean);
+  return rows.map((r,i)=>{const o={};for(const k in ix)o[k]=ix[k]<0?'':val(r.c[ix[k]]);
+    const s=o.stock;o.inStock=!(s===false||/^(no|sold|0|false|نا|نەخێر|لا|نەماوە)/i.test(String(s).trim()));return item(i,o)}).filter(Boolean);
 }
-function builtIn(){
-  return (Array.isArray(PRODUCTS)?PRODUCTS:[]).map((p,i)=>p&&String(p.name||'').trim()?{row:i,name:String(p.name).trim(),price:Number(p.price)||0,category:String(p.category||'').trim(),desc:String(p.desc||'').trim(),out:p.inStock===false,photos:String(p.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8)}:null).filter(Boolean);
-}
-function finish(list,msg){
-  ready=true;products=list;render();
-  if(msg){$('#count').textContent='';$('#grid').innerHTML=`<div class="empty">${ico('statue')}<h3>${msg}</h3><p>Message us on WhatsApp to see what we have.</p></div>`}
-}
+function finish(list,msg){ready=true;products=list;loadMsg=msg||'';render()}
 function load(){
   const m=String(SHOP.sheet).match(/\/d\/([\w-]{20,})/),id=m?m[1]:(/^[\w-]{20,}$/.test(SHOP.sheet)?SHOP.sheet:'');
   if(!id)return finish(builtIn());
   const cb='shopData'+Date.now(),s=document.createElement('script');
-  const t=setTimeout(()=>{delete window[cb];finish([],'The products could not load right now')},15000);
-  window[cb]=res=>{clearTimeout(t);delete window[cb];s.remove();try{finish(parse(res))}catch(e){finish([],'The products could not load right now')}};
-  s.onerror=()=>{clearTimeout(t);finish([],'The products could not load right now')};
+  const fail=()=>{const b=builtIn();finish(b,b.length?'':'err')};
+  const t=setTimeout(()=>{delete window[cb];fail()},15000);
+  window[cb]=res=>{clearTimeout(t);delete window[cb];s.remove();try{finish(parse(res))}catch(e){fail()}};
+  s.onerror=()=>{clearTimeout(t);fail()};
   s.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=responseHandler:${cb}&headers=1`;
   document.body.appendChild(s);
 }
 
 document.addEventListener('click',e=>{
   const t=e.target;let b;
+  if(b=t.closest('[data-lang]'))return setLang(b.dataset.lang);
   if(b=t.closest('[data-open]'))return openView(Number(b.dataset.open));
   if(b=t.closest('[data-cat]')){cat=b.dataset.cat;return render()}
   if(b=t.closest('[data-go]')){cat=b.dataset.go;render();return $('#shop').scrollIntoView()}
   if(t.id==='dlg')t.close();
 });
 $('#dClose').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('close',()=>{cur=null});
 $('#gPrev').addEventListener('click',()=>go(-1));$('#gNext').addEventListener('click',()=>go(1));
 $('#track').addEventListener('scroll',count,{passive:true});
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 $('#q').addEventListener('input',e=>{q=e.target.value;render()});
 $('#sort').addEventListener('change',e=>{sort=e.target.value;render()});
-setupShop();render();load();
+applyText();render();load();
 }
 </script>
 <script>
@@ -325,7 +408,6 @@ const I=document.getElementById('intro');
 if(I){
 const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let three=null,entering=false,done=false;
-const nm=document.getElementById('hName');if(nm&&nm.textContent.trim())document.getElementById('iName').textContent=nm.textContent;
 
 function finish(){
   if(done)return;done=true;
@@ -340,8 +422,8 @@ function enter(){
   if(three)three.fly();
   setTimeout(finish,three?1250:950);
 }
-I.addEventListener('click',enter);
-addEventListener('keydown',e=>{if(!done&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();enter()}});
+I.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))enter()});
+addEventListener('keydown',e=>{if(done||e.target.closest&&e.target.closest('[data-lang]'))return;if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();enter()}});
 try{document.getElementById('iGo').focus({preventScroll:true})}catch(_){}
 
 if(!reduce){
@@ -378,7 +460,6 @@ function build(){
   const fill=new T.PointLight(0xffffff,1,14);fill.position.set(4,2,3.5);sc.add(fill);
   const back=new T.PointLight(0xe3161f,4,25);back.position.set(0,.5,-3);sc.add(back);
 
-  /* the logo as a thick 3D coin */
   const logo=new T.Group();sc.add(logo);
   const tex=new T.TextureLoader().load('logo.jpg',()=>{tex.needsUpdate=true;ready()});
   tex.encoding=T.sRGBEncoding;tex.anisotropy=r.capabilities.getMaxAnisotropy();
@@ -394,12 +475,10 @@ function build(){
   const glow=new T.Sprite(new T.SpriteMaterial({map:glowTex([[0,'#c8141c'],[.3,'#6a060a'],[.7,'#1a0203'],[1,'#000000']],256),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));
   glow.scale.set(6.5,6.5,1);glow.position.z=-.6;sc.add(glow);
 
-  /* two thin rings orbiting the logo */
   const halos=[[2.25,.012,1.15,.9],[2.6,.009,-.75,-.6]].map(([rad,tube,tilt,spd])=>{
     const m=new T.Mesh(new T.TorusGeometry(rad,tube,8,200),new T.MeshBasicMaterial({color:0xff3b3b,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}));
     m.rotation.x=tilt;m.userData.spd=spd;sc.add(m);return m});
 
-  /* night city behind */
   const city=new T.Group();sc.add(city);
   const bMat=new T.MeshBasicMaterial({color:0x08070a});
   const win=[],winCol=[],amber=new T.Color(0xf2b45a),red=new T.Color(0xff3b3b);
@@ -414,20 +493,17 @@ function build(){
   const floor=new T.Mesh(new T.PlaneGeometry(80,40),new T.MeshStandardMaterial({color:0x080506,roughness:.8,metalness:.3}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-2.4;sc.add(floor);
 
-  /* searchlights sweeping the sky */
   const bt=beamTex(),beams=[[-6,-13,.0],[7,-12,2.1]].map(([x,z,ph])=>{
     const g=new T.ConeGeometry(1.3,18,32,1,true);g.translate(0,-9,0);
     const m=new T.Mesh(g,new T.MeshBasicMaterial({map:bt,color:0xffd6d6,transparent:true,opacity:.16,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));
     m.position.set(x,2.2,z);m.userData.ph=ph;sc.add(m);return m});
 
-  /* glowing embers drifting up */
   const N=520,ep=new Float32Array(N*3),ev=new Float32Array(N);
   for(let i=0;i<N;i++){ep[i*3]=(Math.random()-.5)*18;ep[i*3+1]=-3+Math.random()*9;ep[i*3+2]=-7+Math.random()*10;ev[i]=.15+Math.random()*.45}
   const eg=new T.BufferGeometry();eg.setAttribute('position',new T.BufferAttribute(ep,3));
   const embers=new T.Points(eg,new T.PointsMaterial({size:.09,map:glowTex([[0,'#ffffff'],[.3,'#ff5a4a'],[1,'#00000000']],64),color:0xff6a5a,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
   sc.add(embers);
 
-  /* size, pointer and loop */
   let W=1,H=1,camZ=9,raf=0,fly0=0,shown=false;
   const ptr={x:0,y:0},sm={x:0,y:0},clock=new T.Clock();
   function size(){
@@ -443,7 +519,7 @@ function build(){
     raf=requestAnimationFrame(frame);
     const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
     sm.x+=(ptr.x-sm.x)*.05;sm.y+=(ptr.y-sm.y)*.05;
-    const lift=cam.aspect<.8?.55:.35;
+    const lift=cam.aspect<.8?.75:.5;
     let spin=0;const cyc=t%6.5;if(cyc>5.2)spin=ease((cyc-5.2)/1.3)*Math.PI*2;
     let ry=Math.sin(t*.55)*.42+sm.x*.35+spin,rx=-sm.y*.22+Math.sin(t*.8)*.05,pz=0,py=lift+Math.sin(t*1.3)*.09;
     if(fly0){
