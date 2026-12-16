@@ -181,7 +181,7 @@ dialog::backdrop{background:#000000c0}
 #dPrice{font-size:28px;margin:0}#dPrice s{font-size:18px}
 .stock{font-weight:700;color:#3fd07a}.stock.no{color:var(--mut)}.stock.few{color:#ffc93c}
 #dDesc{margin:0;white-space:pre-line;color:#d3d6de}#dDesc:empty{display:none}
-.price small{flex-basis:100%;font:700 14px/1.4 var(--bd);color:var(--ink)}
+.price small{flex-basis:100%;font:700 14px/1.4 var(--bd);color:var(--ink)}.price small em{font-style:normal;color:#ffc93c}
 #dOrders{display:grid;gap:10px}#dOrders:empty{display:none}#dOrders .btn{white-space:normal;min-height:50px;text-align:center;line-height:1.3}
 </style>
 <dialog id="dlg" aria-labelledby="dName">
@@ -213,7 +213,7 @@ const GAME_SECTIONS = ["Call of Duty", "Resident Evil", "God of War", "Red Dead 
    photo = the picture's file name inside the "photos" folder.
    name_ku / name_ar and desc_ku / desc_ar = the Kurdish and Arabic text.
    game = the game's name, e.g. "Resident Evil", "Silent Hill", "God of War". The shop makes a section for each game by itself.
-   options = choices with their own price, e.g. [ { name: "Axe only", name_ku: "...", name_ar: "...", price: 25000 }, { name: "With stand", ..., price: 30000 } ].
+   options = choices with their own price (and their own left, if you want), e.g. [ { name: "Axe only", name_ku: "...", name_ar: "...", price: 25000 }, { name: "With stand", ..., price: 30000 } ].
    The newest product (the last one) shows first in the shop. ===== */
 const PRODUCTS = [
   { name: "Umbrella", price: 45000, game: "Resident Evil", photo: "umbrella.jpg", desc: "", inStock: true },
@@ -262,8 +262,8 @@ const PRODUCTS = [
     inStock: true },
   { name: "Resident Evil 2 Key Collection", name_ku: "کۆلێکشنی کلیلەکانی رێزیدنت ئیڤڵ ٢", name_ar: "مجموعة مفاتيح ريزدنت إيفل 2",
     price: 15000, game: "Resident Evil", photo: "resident-evil-2-keys.jpg",
-    options: [ { name: "Full collection with box", name_ku: "کۆلێکشنی تەواو لەگەڵ قوتوو", name_ar: "المجموعة كاملة مع العلبة", price: 15000 },
-               { name: "Keys only", name_ku: "تەنها کلیلەکان", name_ar: "المفاتيح فقط", price: 10000 } ],
+    options: [ { name: "Full collection with box", name_ku: "کۆلێکشنی تەواو لەگەڵ قوتوو", name_ar: "المجموعة كاملة مع العلبة", price: 15000, left: 3 },
+               { name: "Keys only", name_ku: "تەنها کلیلەکان", name_ar: "المفاتيح فقط", price: 10000, left: 2 } ],
     desc: "The 4 keys from Resident Evil 2 (spade, club, heart and diamond). As a full collection in its box, or the keys on their own.", desc_ku: "٤ کلیلەکەی یاری رێزیدنت ئیڤڵ ٢. وەک کۆلێکشنی تەواو لەگەڵ قوتووەکەی، یان تەنها کلیلەکان.", desc_ar: "مفاتيح لعبة ريزدنت إيفل 2 الأربعة. كمجموعة كاملة مع العلبة، أو المفاتيح فقط.",
     inStock: true },
 ];
@@ -351,7 +351,7 @@ function photoURL(u){
 }
 const pic=p=>p.photos[0]?`<img src="${esc(p.photos[0])}" alt="${esc(nameOf(p))}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p));
 const optName=o=>o.names[lang]||o.names.en;
-const priceHTML=p=>(p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`)+p.opts.slice(1).map(o=>`<small>${esc(optName(o))}: ${esc(money(o.price))}</small>`).join('');
+const priceHTML=p=>(p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`)+(p.opts.length>1?p.opts.map((o,k)=>{const l=o.left===0?L().soldOut:o.left>0?L().left(fmt(o.left)):'';return`<small>${esc(optName(o))}${k?': '+esc(money(o.price)):''}${l?` · <em>${esc(l)}</em>`:''}</small>`}).join(''):'');
 
 function applyText(){
   const t=L();root.lang=t.code;root.dir=t.dir;
@@ -400,7 +400,7 @@ function openView(row){
   $('#dDesc').textContent=descOf(p);
   const a=$('#dOrder'),wa=waLink(out?t.again(nm):t.order(nm,p.price>0?money(p.price):''));
   a.hidden=!wa||(!out&&p.opts.length>1);if(wa)a.href=wa;a.querySelector('span').textContent=out?t.askWa:t.orderWa;
-  $('#dOrders').innerHTML=!out&&p.opts.length>1?p.opts.map(o=>{const l=waLink(t.order(nm+' – '+optName(o),money(o.price)));return l?`<a class="btn wab" href="${esc(l)}" target="_blank" rel="noopener">${esc(t.orderWa)}: ${esc(optName(o))} – ${esc(money(o.price))}</a>`:''}).join(''):'';
+  $('#dOrders').innerHTML=!out&&p.opts.length>1?p.opts.map(o=>{const l=waLink(o.left===0?t.again(nm+' – '+optName(o)):t.order(nm+' – '+optName(o),money(o.price)));return l?`<a class="btn wab" href="${esc(l)}" target="_blank" rel="noopener">${esc(t.orderWa)}: ${esc(optName(o))} – ${esc(money(o.price))}</a>`:''}).join(''):'';
   if(!$('#dlg').open)$('#dlg').showModal();
 }
 function count(){const tr=$('#track'),n=tr.children.length,i=Math.round(tr.scrollLeft/(tr.clientWidth||1));$('#gCount').textContent=`${Math.min(i+1,n)} / ${n}`}
@@ -410,7 +410,7 @@ function item(i,o){
   const name=String(o.name||'').trim();if(!name)return null;
   const num=v=>typeof v==='number'?v:Number(String(v??'').replace(/[^\d.]/g,''))||0;
   const lft=o.left===undefined||o.left===null||String(o.left).trim()===''?null:num(o.left);
-  const opts=(Array.isArray(o.options)?o.options:[]).map(x=>x&&{names:{en:String(x.name||'').trim(),ku:String(x.name_ku||'').trim(),ar:String(x.name_ar||'').trim()},price:num(x.price)}).filter(x=>x&&x.names.en&&x.price>0);
+  const opts=(Array.isArray(o.options)?o.options:[]).map(x=>x&&{names:{en:String(x.name||'').trim(),ku:String(x.name_ku||'').trim(),ar:String(x.name_ar||'').trim()},price:num(x.price),left:x.left===undefined||x.left===null||String(x.left).trim()===''?null:num(x.left)}).filter(x=>x&&x.names.en&&x.price>0);
   const names={en:name,ku:String(o.name_ku||'').trim(),ar:String(o.name_ar||'').trim()},descs={en:String(o.desc||'').trim(),ku:String(o.desc_ku||'').trim(),ar:String(o.desc_ar||'').trim()};
   return{row:i,names,descs,opts,price:num(o.price)||(opts[0]?opts[0].price:0),oldPrice:num(o.oldPrice),left:lft,category:String(o.game||o.category||'').trim(),out:o.inStock===false,
     photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+(o.game||o.category||'')+' '+opts.map(x=>Object.values(x.names).join(' ')).join(' '))};
