@@ -233,6 +233,10 @@ const PRODUCTS = [
     price: 25000, left: 1, game: "Resident Evil", photo: "resident-evil-headset-stand.jpg",
     desc: "High-quality Resident Evil headset stand.", desc_ku: "ستاندی هێدسێتی یاری رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "حامل سماعات ريزدنت إيفل بجودة عالية.",
     inStock: true },
+  { name: "Jill Valentine Figure – Resident Evil", name_ku: "فیگەری جیڵ ڤالانتاین – رێزیدنت ئیڤڵ", name_ar: "مجسم جيل فالنتاين – ريزدنت إيفل",
+    price: 59000, game: "Resident Evil", photo: "resident-evil-jill-valentine.jpg",
+    desc: "High-quality Jill Valentine figure from Resident Evil, 33 cm tall.", desc_ku: "فیگەری جیڵ ڤالانتاین لە یاری رێزیدنت ئیڤڵ بە کوالێتی بەرز، بەرزی ٣٣ سم.", desc_ar: "مجسم جيل فالنتاين من ريزدنت إيفل بجودة عالية، بطول 33 سم.",
+    inStock: false },
 ];
 /* ================================================================ */
 {
@@ -350,7 +354,7 @@ function render(){
   if(!n){g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.emptyH)}</h3><p>${esc(t.emptyP)}</p></div>`;return}
   const s=low(q);
   const by={new:(a,b)=>b.row-a.row,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>nameOf(a).localeCompare(nameOf(b))}[sort];
-  const list=products.filter(p=>(cat==='All'||secOf(p)===cat)&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort(by);
+  const list=products.filter(p=>(cat==='All'||secOf(p)===cat)&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort((a,b)=>(isOut(a)-isOut(b))||by(a,b));
   if(!list.length){g.innerHTML=`<div class="empty">${s?'':ico('game')}<h3>${esc(s?t.noMatch:t.soon(cat==='All'?'':secName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
   g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p);return `<article class="card${out?' out':''}">
     <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
