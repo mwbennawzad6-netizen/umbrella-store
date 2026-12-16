@@ -201,6 +201,10 @@ const SHOP = {
   sheet: ""   // optional: a Google Sheet link goes between the quotes
 };
 
+/* ===== GAME SECTIONS: each game here gets its own section, in this order.
+   Products of any other game go to the "Other games" section. ===== */
+const GAME_SECTIONS = ["Call of Duty", "Resident Evil", "God of War", "Red Dead Redemption"];
+
 /* ===== PRODUCTS: to add a product, copy one block, paste it under the last one and change it.
    price = the price now. oldPrice = the price before a discount (leave it out if there is no discount).
    left = how many pieces are left (leave it out to hide it). inStock: false = sold out.
@@ -242,7 +246,7 @@ en:{code:'en',dir:'ltr',num:'en-US',cur:'IQD',titleTail:'Game statues, figures, 
   count:n=>`${n} product${n===1?'':'s'} in the shop`,emptyH:'New products are on the way',emptyP:'Message us on WhatsApp to ask what we have in the shop right now.',
   noMatch:'Nothing matches your search',noCat:c=>`Nothing in ${c} right now`,askP:'Message us on WhatsApp and ask. We may have it in the shop.',
   loadErr:'The products could not load right now',loadErrP:'Message us on WhatsApp to see what we have.',
-  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',
+  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',otherGames:'Other games',soon:c=>`New ${c} products are on the way`,
   contactH:'Contact the shop',contactP:"Ask about a statue or a light box, check if it's in stock or place your order. Send us a message and we'll answer you on WhatsApp.",
   msgWa:'Message us on WhatsApp',waLbl:'WhatsApp',chatWa:'Chat with us on WhatsApp',hoursLbl:'Opening hours',addrLbl:'Address',slogan:'Play more. Live better.',
   see:n=>`See ${n}`,close:'Close',prev:'Previous photo',next:'Next photo',
@@ -256,7 +260,7 @@ ku:{code:'ckb',dir:'rtl',num:'ar-IQ',cur:'دینار',titleTail:'پەیکەر، 
   count:n=>`${n} بەرهەم لە فرۆشگادا`,emptyH:'بەرهەمی نوێ بەڕێوەیە',emptyP:'لە واتسئاپ نامەمان بۆ بنێرە و بپرسە ئێستا چیمان هەیە.',
   noMatch:'هیچ شتێک لەگەڵ گەڕانەکەت ناگونجێت',noCat:c=>`ئێستا هیچ لە ${c} نییە`,askP:'لە واتسئاپ لێمان بپرسە، لەوانەیە لە فرۆشگا هەمانبێت.',
   loadErr:'ئێستا بەرهەمەکان بار نەبوون',loadErrP:'لە واتسئاپ نامەمان بۆ بنێرە بۆ ئەوەی بزانیت چیمان هەیە.',
-  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',
+  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',otherGames:'یارییەکان بە گشتی',soon:c=>`بەرهەمی نوێی ${c} بەڕێوەیە`,
   contactH:'پەیوەندی بە فرۆشگاوە بکە',contactP:'پرسیار دەربارەی پەیکەر یان لایت بۆکس بکە، بزانە بەردەستە یان نا، یان داواکارییەکەت بنێرە. نامەمان بۆ بنێرە و لە واتسئاپ وەڵامت دەدەینەوە.',
   msgWa:'نامە لە واتسئاپ بنێرە',waLbl:'واتسئاپ',chatWa:'لە واتسئاپ قسەمان لەگەڵ بکە',hoursLbl:'کاتی کارکردن',addrLbl:'ناونیشان',slogan:'زیاتر یاری بکە. باشتر بژی.',
   see:n=>`بینینی ${n}`,close:'داخستن',prev:'وێنەی پێشوو',next:'وێنەی دواتر',
@@ -270,7 +274,7 @@ ar:{code:'ar',dir:'rtl',num:'ar-IQ',cur:'د.ع',titleTail:'تماثيل ومجس
   count:n=>`عدد المنتجات في المتجر: ${n}`,emptyH:'منتجات جديدة قادمة قريباً',emptyP:'راسلنا على واتساب لتعرف ما المتوفر حالياً.',
   noMatch:'لا توجد نتائج لبحثك',noCat:c=>`لا يوجد شيء في ${c} حالياً`,askP:'اسألنا على واتساب، قد يكون متوفراً في المتجر.',
   loadErr:'تعذّر تحميل المنتجات الآن',loadErrP:'راسلنا على واتساب لتعرف ما لدينا.',
-  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',
+  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',otherGames:'ألعاب أخرى',soon:c=>`منتجات ${c} الجديدة قادمة قريباً`,
   contactH:'تواصل مع المتجر',contactP:'اسأل عن تمثال أو صندوق إضاءة، تأكد من توفره أو اطلب الآن. أرسل لنا رسالة وسنرد عليك عبر واتساب.',
   msgWa:'راسلنا على واتساب',waLbl:'واتساب',chatWa:'تحدث معنا على واتساب',hoursLbl:'أوقات العمل',addrLbl:'العنوان',slogan:'العب أكثر. عش أفضل.',
   see:n=>`عرض ${n}`,close:'إغلاق',prev:'الصورة السابقة',next:'الصورة التالية',
@@ -282,7 +286,10 @@ const L=()=>T[lang];
 const fmt=n=>Number(n).toLocaleString(L().num,{maximumFractionDigits:2});
 const money=n=>fmt(n)+' '+L().cur;
 const catName=c=>String(c||'');
-const gamesOf=()=>{const m=new Map();products.forEach(p=>{if(p.category&&!m.has(low(p.category)))m.set(low(p.category),p.category)});return[...m.values()].sort((a,b)=>a.localeCompare(b))};
+const OTHER='other-games',FEAT=(Array.isArray(GAME_SECTIONS)?GAME_SECTIONS:[]).map(x=>String(x).trim()).filter(Boolean);
+const secOf=p=>{const g=low(p.category);return FEAT.find(f=>g&&g.startsWith(low(f)))||OTHER};
+const secName=k=>k===OTHER?L().otherGames:k;
+const sections=()=>[...FEAT.map(k=>({k,i:'game'})),{k:OTHER,i:'box'}];
 const nameOf=p=>p.names[lang]||p.names.en;
 const descOf=p=>p.descs[lang]||p.descs.en;
 const isOut=p=>p.out||p.left===0;
@@ -321,9 +328,9 @@ function setLang(l){
 
 function render(){
   const t=L();
-  const games=gamesOf();
-  $('#hcats').innerHTML=games.map(c=>`<button class="hc" type="button" data-go="${esc(c)}">${ico('game')}${esc(c)}</button>`).join('');$('#hcats').hidden=!games.length;
-  $('#chips').innerHTML=['All',...games].map(c=>`<button type="button" class="chip${low(c)===low(cat)?' on':''}" data-cat="${esc(c)}">${esc(c==='All'?t.all:catName(c))}</button>`).join('');
+  const secs=sections();
+  $('#hcats').innerHTML=secs.map(x=>`<button class="hc" type="button" data-go="${esc(x.k)}">${ico(x.i)}${esc(secName(x.k))}</button>`).join('');
+  $('#chips').innerHTML=[{k:'All'},...secs].map(x=>`<button type="button" class="chip${x.k===cat?' on':''}" data-cat="${esc(x.k)}">${esc(x.k==='All'?t.all:secName(x.k))}</button>`).join('');
   const g=$('#grid');
   if(!ready){$('#count').textContent=t.loading;return}
   if(loadMsg){$('#count').textContent='';g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.loadErr)}</h3><p>${esc(t.loadErrP)}</p></div>`;return}
@@ -332,8 +339,8 @@ function render(){
   if(!n){g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.emptyH)}</h3><p>${esc(t.emptyP)}</p></div>`;return}
   const s=low(q);
   const by={new:(a,b)=>b.row-a.row,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>nameOf(a).localeCompare(nameOf(b))}[sort];
-  const list=products.filter(p=>(cat==='All'||low(p.category)===low(cat))&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort(by);
-  if(!list.length){g.innerHTML=`<div class="empty"><h3>${esc(s?t.noMatch:t.noCat(catName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
+  const list=products.filter(p=>(cat==='All'||secOf(p)===cat)&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort(by);
+  if(!list.length){g.innerHTML=`<div class="empty">${s?'':ico('game')}<h3>${esc(s?t.noMatch:t.soon(cat==='All'?'':secName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
   g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p);return `<article class="card${out?' out':''}">
     <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
     <div class="info">${p.category?`<span class="cat">${esc(catName(p.category))}</span>`:''}<h3>${esc(nm)}</h3><p class="price">${priceHTML(p)}</p></div></article>`}).join('');
