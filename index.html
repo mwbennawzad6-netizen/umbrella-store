@@ -206,16 +206,16 @@ const SHOP = {
    left = how many pieces are left (leave it out to hide it). inStock: false = sold out.
    photo = the picture's file name inside the "photos" folder.
    name_ku / name_ar and desc_ku / desc_ar = the Kurdish and Arabic text.
-   Categories: Statues, Figures, Trophies, Light boxes, Collectibles.
+   game = the game's name, e.g. "Resident Evil", "Silent Hill", "God of War". The shop makes a section for each game by itself.
    The newest product (the last one) shows first in the shop. ===== */
 const PRODUCTS = [
-  { name: "Umbrella", price: 45000, category: "Statues", photo: "umbrella.jpg", desc: "", inStock: true },
+  { name: "Umbrella", price: 45000, game: "Resident Evil", photo: "umbrella.jpg", desc: "", inStock: true },
   { name: "Resident Evil Light Box", name_ku: "لایت بۆکسی رێزیدنت ئیڤڵ", name_ar: "صندوق إضاءة ريزدنت إيفل",
-    price: 15000, oldPrice: 20000, left: 3, category: "Light boxes", photo: "resident-evil-light-box.jpg",
+    price: 15000, oldPrice: 20000, left: 3, game: "Resident Evil", photo: "resident-evil-light-box.jpg",
     desc: "High-quality Resident Evil light box.", desc_ku: "لایت بۆکسی رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "صندوق إضاءة ريزدنت إيفل بجودة عالية.",
     inStock: true },
   { name: "Leon S. Kennedy Figure – Resident Evil 4 Remake", name_ku: "فیگەری لیۆن ئێس کەنەدی – رێزیدنت ئیڤڵ ٤ ریمەیک", name_ar: "مجسم ليون إس كينيدي – ريزدنت إيفل 4 ريميك",
-    price: 55000, oldPrice: 65000, left: 1, category: "Figures", photo: "leon-s-kennedy-re4-remake.jpg",
+    price: 55000, oldPrice: 65000, left: 1, game: "Resident Evil", photo: "leon-s-kennedy-re4-remake.jpg",
     desc: "Leon S. Kennedy figure from Resident Evil 4 Remake, 33 cm tall.", desc_ku: "فیگەری لیۆن ئێس کەنەدی لە بەشی ٤ ریمەیک، بەرزی ٣٣ سم.", desc_ar: "مجسم ليون إس كينيدي من ريزدنت إيفل 4 ريميك، بطول 33 سم.",
     inStock: true },
 ];
@@ -224,14 +224,13 @@ const PRODUCTS = [
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const low=s=>String(s??'').trim().toLowerCase();
-const CATS=['Statues','Figures','Trophies','Light boxes','Collectibles'];
 const ICON={
   statue:'<circle cx="12" cy="5.5" r="2.6"/><path d="M6.5 14.5c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3z"/><path d="M8.5 14.5h7v3.5h-7zM6 21h12l-1-3H7z"/>',
   figure:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M8 10l4-1.5 4 1.5M9.5 20l2.5-6 2.5 6M7 21h10"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v3M9 16h6v5H9zM7 21h10"/>',
   light:'<rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 13h10M6 20h12M12 3.5v2.5M6 5l1.3 2M18 5l-1.3 2"/>',
-  box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'};
-const CATICON={'statues':'statue','figures':'figure','trophies':'trophy','light boxes':'light','collectibles':'box'};
+  box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+  game:'<path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.4a2.4 2.4 0 0 1-4.2 1L14 15.5h-4l-1.8 2.3a2.4 2.4 0 0 1-4.2-1l-.9-4.4A4.5 4.5 0 0 1 7.5 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.5" r=".6"/><circle cx="17" cy="12.5" r=".6"/>'};
 
 const T={
 en:{code:'en',dir:'ltr',num:'en-US',cur:'IQD',titleTail:'Game statues, figures, trophies and light boxes',h1:'Umbrella Store: game statues, figures, trophies and light boxes',
@@ -282,12 +281,13 @@ let products=[],ready=false,loadMsg='',q='',cat='All',sort='new',cur=null;
 const L=()=>T[lang];
 const fmt=n=>Number(n).toLocaleString(L().num,{maximumFractionDigits:2});
 const money=n=>fmt(n)+' '+L().cur;
-const catName=c=>L().cats[low(c)]||c;
+const catName=c=>String(c||'');
+const gamesOf=()=>{const m=new Map();products.forEach(p=>{if(p.category&&!m.has(low(p.category)))m.set(low(p.category),p.category)});return[...m.values()].sort((a,b)=>a.localeCompare(b))};
 const nameOf=p=>p.names[lang]||p.names.en;
 const descOf=p=>p.descs[lang]||p.descs.en;
 const isOut=p=>p.out||p.left===0;
 const pct=p=>p.oldPrice>p.price&&p.price>0?Math.round((1-p.price/p.oldPrice)*100):0;
-function kind(p){const c=CATICON[low(p.category)];if(c)return c;const t=low(p.category+' '+p.names.en);return /troph|award|cup|medal/.test(t)?'trophy':/light|lamp|neon/.test(t)?'light':/statue|bust|diorama|sculpt/.test(t)?'statue':/figur|action|toy|doll/.test(t)?'figure':'box'}
+function kind(p){const t=low(p.names.en);return /troph|award|cup|medal/.test(t)?'trophy':/light|lamp|neon/.test(t)?'light':/statue|bust|diorama|sculpt/.test(t)?'statue':/figur|action|toy|doll/.test(t)?'figure':'box'}
 const ico=k=>`<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.box}</svg>`;
 function waLink(text){let d=String(SHOP.whatsapp).replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='964'+d.slice(1);return'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'')}
 function photoURL(u){
@@ -308,7 +308,6 @@ function applyText(){
   $$('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   document.title=SHOP.name+' | '+t.titleTail;
-  $('#hcats').innerHTML=CATS.map(c=>`<button class="hc" type="button" data-go="${esc(c)}">${ico(CATICON[low(c)])}${esc(catName(c))}</button>`).join('');
   $$('.sname').forEach(e=>e.textContent=SHOP.name);
   const wa=waLink(t.hello);$$('.wa-link').forEach(a=>{a.hidden=!wa;if(wa)a.href=wa});
   const rows=[[t.waLbl,SHOP.whatsapp],[t.hoursLbl,SHOP.hours],[t.addrLbl,SHOP.address]].filter(r=>r[1]);
@@ -322,8 +321,9 @@ function setLang(l){
 
 function render(){
   const t=L();
-  const extra=[...new Set(products.map(p=>p.category).filter(c=>c&&!CATS.some(k=>low(k)===low(c))))].sort((a,b)=>a.localeCompare(b));
-  $('#chips').innerHTML=['All',...CATS,...extra].map(c=>`<button type="button" class="chip${low(c)===low(cat)?' on':''}" data-cat="${esc(c)}">${esc(c==='All'?t.all:catName(c))}</button>`).join('');
+  const games=gamesOf();
+  $('#hcats').innerHTML=games.map(c=>`<button class="hc" type="button" data-go="${esc(c)}">${ico('game')}${esc(c)}</button>`).join('');$('#hcats').hidden=!games.length;
+  $('#chips').innerHTML=['All',...games].map(c=>`<button type="button" class="chip${low(c)===low(cat)?' on':''}" data-cat="${esc(c)}">${esc(c==='All'?t.all:catName(c))}</button>`).join('');
   const g=$('#grid');
   if(!ready){$('#count').textContent=t.loading;return}
   if(loadMsg){$('#count').textContent='';g.innerHTML=`<div class="empty">${ico('statue')}<h3>${esc(t.loadErr)}</h3><p>${esc(t.loadErrP)}</p></div>`;return}
@@ -358,8 +358,8 @@ function item(i,o){
   const num=v=>typeof v==='number'?v:Number(String(v??'').replace(/[^\d.]/g,''))||0;
   const lft=o.left===undefined||o.left===null||String(o.left).trim()===''?null:num(o.left);
   const names={en:name,ku:String(o.name_ku||'').trim(),ar:String(o.name_ar||'').trim()},descs={en:String(o.desc||'').trim(),ku:String(o.desc_ku||'').trim(),ar:String(o.desc_ar||'').trim()};
-  return{row:i,names,descs,price:num(o.price),oldPrice:num(o.oldPrice),left:lft,category:String(o.category||'').trim(),out:o.inStock===false,
-    photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+o.category)};
+  return{row:i,names,descs,price:num(o.price),oldPrice:num(o.oldPrice),left:lft,category:String(o.game||o.category||'').trim(),out:o.inStock===false,
+    photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+(o.game||o.category||''))};
 }
 function builtIn(){return(Array.isArray(PRODUCTS)?PRODUCTS:[]).map((p,i)=>p?item(i,p):null).filter(Boolean)}
 function parse(res){
@@ -369,7 +369,7 @@ function parse(res){
   if(labels.every(l=>!l)&&rows.length){labels=rows[0].c.map(c=>low(val(c)));rows=rows.slice(1)}
   const col=keys=>labels.findIndex(l=>keys.some(k=>l===k));
   const ix={name:col(['name','product']),name_ku:col(['name ku','kurdish name']),name_ar:col(['name ar','arabic name']),price:col(['price']),oldPrice:col(['old price','was']),left:col(['left','quantity','qty']),
-    category:col(['category','type']),photo:col(['photo','image','picture']),desc:col(['description','desc']),desc_ku:col(['desc ku','description ku']),desc_ar:col(['desc ar','description ar']),stock:col(['in stock','stock','available'])};
+    game:col(['game','category']),photo:col(['photo','image','picture']),desc:col(['description','desc']),desc_ku:col(['desc ku','description ku']),desc_ar:col(['desc ar','description ar']),stock:col(['in stock','stock','available'])};
   if(ix.name<0)ix.name=0;
   return rows.map((r,i)=>{const o={};for(const k in ix)o[k]=ix[k]<0?'':val(r.c[ix[k]]);
     const s=o.stock;o.inStock=!(s===false||/^(no|sold|0|false|نا|نەخێر|لا|نەماوە)/i.test(String(s).trim()));return item(i,o)}).filter(Boolean);

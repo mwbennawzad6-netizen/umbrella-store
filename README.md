@@ -1,6 +1,6 @@
 # Umbrella Store
 
-Website for Umbrella Store: game statues, figures, trophies, light boxes and collectibles, in Kurdish, Arabic and English. Customers see the products and prices and order on WhatsApp (0751 822 8791).
+Website for Umbrella Store: game statues, figures, trophies, light boxes and collectibles, sorted by game, in Kurdish, Arabic and English. Customers see the products and prices and order on WhatsApp (0751 822 8791).
 
 ## Add a product
 
@@ -13,12 +13,12 @@ Example:
 
 ```js
   { name: "Resident Evil Light Box", name_ku: "لایت بۆکسی رێزیدنت ئیڤڵ", name_ar: "صندوق إضاءة ريزدنت إيفل",
-    price: 15000, oldPrice: 20000, left: 3, category: "Light boxes", photo: "resident-evil-light-box.jpg",
+    price: 15000, oldPrice: 20000, left: 3, game: "Resident Evil", photo: "resident-evil-light-box.jpg",
     desc: "High-quality Resident Evil light box.", desc_ku: "لایت بۆکسی رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "صندوق إضاءة ريزدنت إيفل بجودة عالية.",
     inStock: true },
 ```
 
 - `price`: the price now. `oldPrice`: the price before a discount (leave it out if there is no discount; the % off is worked out for you).
 - `left`: how many pieces are left (leave it out to hide it). `inStock: false` shows the product as sold out.
-- `category`: Statues, Figures, Trophies, Light boxes or Collectibles.
+- `game`: the game's name, e.g. "Resident Evil", "Silent Hill" or "God of War". Each game gets its own section in the shop by itself; write the name the same way every time.
 - The last product in the list shows first in the shop.
