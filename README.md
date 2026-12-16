@@ -21,4 +21,5 @@ Example:
 - `price`: the price now. `oldPrice`: the price before a discount (leave it out if there is no discount; the % off is worked out for you).
 - `left`: how many pieces are left (leave it out to hide it). `inStock: false` shows the product as sold out.
 - `game`: the game's name, e.g. "Resident Evil" or "Silent Hill". The shop has its own sections for the games listed in `GAME_SECTIONS` (now Call of Duty, Resident Evil, God of War, Red Dead Redemption). Products of any other game go to "Other games" (یارییەکان بە گشتی). To give another game its own section, add its name to `GAME_SECTIONS`.
-- The last product in the list shows first in the shop.
+- `options`: choices with their own price, e.g. `options: [ { name: "Axe only", name_ku: "تەنها تەورەکە", name_ar: "الفأس فقط", price: 25000 }, { name: "With stand", name_ku: "لەگەڵ ستاند", name_ar: "مع الحامل", price: 30000 } ]`. Each choice gets its own WhatsApp order button.
+- The last product in the list shows first in the shop. Sold-out products show last.

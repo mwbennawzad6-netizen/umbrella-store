@@ -181,12 +181,14 @@ dialog::backdrop{background:#000000c0}
 #dPrice{font-size:28px;margin:0}#dPrice s{font-size:18px}
 .stock{font-weight:700;color:#3fd07a}.stock.no{color:var(--mut)}.stock.few{color:#ffc93c}
 #dDesc{margin:0;white-space:pre-line;color:#d3d6de}#dDesc:empty{display:none}
+.price small{flex-basis:100%;font:700 14px/1.4 var(--bd);color:var(--ink)}
+#dOrders{display:grid;gap:10px}#dOrders:empty{display:none}#dOrders .btn{white-space:normal;min-height:50px;text-align:center;line-height:1.3}
 </style>
 <dialog id="dlg" aria-labelledby="dName">
   <div class="gal"><div class="track" id="track"></div><button class="gbtn gprev" type="button" id="gPrev" data-ta="prev">‹</button><button class="gbtn gnext" type="button" id="gNext" data-ta="next">›</button><span class="gcount" id="gCount"></span></div>
   <div class="dh"><div><span class="cat" id="dCat"></span><h2 id="dName"></h2></div><button class="x" type="button" id="dClose" data-ta="close">×</button></div>
   <div class="db">
-    <p id="dPrice" class="price"></p><span class="stock" id="dStock"></span><p id="dDesc"></p>
+    <p id="dPrice" class="price"></p><span class="stock" id="dStock"></span><p id="dDesc"></p><div id="dOrders"></div>
     <a class="btn wab" id="dOrder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg><span></span></a>
   </div>
 </dialog>
@@ -211,6 +213,7 @@ const GAME_SECTIONS = ["Call of Duty", "Resident Evil", "God of War", "Red Dead 
    photo = the picture's file name inside the "photos" folder.
    name_ku / name_ar and desc_ku / desc_ar = the Kurdish and Arabic text.
    game = the game's name, e.g. "Resident Evil", "Silent Hill", "God of War". The shop makes a section for each game by itself.
+   options = choices with their own price, e.g. [ { name: "Axe only", name_ku: "...", name_ar: "...", price: 25000 }, { name: "With stand", ..., price: 30000 } ].
    The newest product (the last one) shows first in the shop. ===== */
 const PRODUCTS = [
   { name: "Umbrella", price: 45000, game: "Resident Evil", photo: "umbrella.jpg", desc: "", inStock: true },
@@ -240,6 +243,12 @@ const PRODUCTS = [
   { name: "Resident Evil Collector's CD Stand", name_ku: "ستاندی سیدی کۆلێکتەری رێزیدنت ئیڤڵ", name_ar: "حامل أقراص ريزدنت إيفل للمقتنين",
     price: 19000, oldPrice: 25000, left: 2, game: "Resident Evil", photo: "resident-evil-cd-stand.jpg",
     desc: "High-quality Resident Evil collector's stand for game CDs.", desc_ku: "ستاندی سیدی کۆلێکتەری یاری رێزیدنت ئیڤڵ بە کوالێتی بەرز.", desc_ar: "حامل أقراص ألعاب ريزدنت إيفل للمقتنين بجودة عالية.",
+    inStock: true },
+  { name: "HUNK's Axe – Resident Evil", name_ku: "تەوری کارەکتەری HUNK – رێزیدنت ئیڤڵ", name_ar: "فأس شخصية HUNK – ريزدنت إيفل",
+    price: 25000, left: 4, game: "Resident Evil", photo: "resident-evil-hunk-axe.jpg",
+    options: [ { name: "Axe only", name_ku: "تەنها تەورەکە", name_ar: "الفأس فقط", price: 25000 },
+               { name: "With stand", name_ku: "لەگەڵ ستاند", name_ar: "مع الحامل", price: 30000 } ],
+    desc: "High-quality HUNK axe from Resident Evil, 40 cm. Comes on its own or with a display stand.", desc_ku: "تەوری کارەکتەری HUNK لە یاری رێزیدنت ئیڤڵ بە کوالێتی بەرز، ٤٠ سم. بە تەنیا یان لەگەڵ ستاند.", desc_ar: "فأس شخصية HUNK من ريزدنت إيفل بجودة عالية، 40 سم. وحده أو مع حامل للعرض.",
     inStock: true },
 ];
 /* ================================================================ */
@@ -325,7 +334,8 @@ function photoURL(u){
   return'';
 }
 const pic=p=>p.photos[0]?`<img src="${esc(p.photos[0])}" alt="${esc(nameOf(p))}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p));
-const priceHTML=p=>p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`;
+const optName=o=>o.names[lang]||o.names.en;
+const priceHTML=p=>(p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`)+p.opts.slice(1).map(o=>`<small>${esc(optName(o))}: ${esc(money(o.price))}</small>`).join('');
 
 function applyText(){
   const t=L();root.lang=t.code;root.dir=t.dir;
@@ -373,7 +383,8 @@ function openView(row){
   $('#dStock').textContent=out?t.soldOutNow:p.left>0?t.left(fmt(p.left)):t.inStock;$('#dStock').className='stock'+(out?' no':p.left>0?' few':'');
   $('#dDesc').textContent=descOf(p);
   const a=$('#dOrder'),wa=waLink(out?t.again(nm):t.order(nm,p.price>0?money(p.price):''));
-  a.hidden=!wa;if(wa)a.href=wa;a.querySelector('span').textContent=out?t.askWa:t.orderWa;
+  a.hidden=!wa||(!out&&p.opts.length>1);if(wa)a.href=wa;a.querySelector('span').textContent=out?t.askWa:t.orderWa;
+  $('#dOrders').innerHTML=!out&&p.opts.length>1?p.opts.map(o=>{const l=waLink(t.order(nm+' – '+optName(o),money(o.price)));return l?`<a class="btn wab" href="${esc(l)}" target="_blank" rel="noopener">${esc(t.orderWa)}: ${esc(optName(o))} – ${esc(money(o.price))}</a>`:''}).join(''):'';
   if(!$('#dlg').open)$('#dlg').showModal();
 }
 function count(){const tr=$('#track'),n=tr.children.length,i=Math.round(tr.scrollLeft/(tr.clientWidth||1));$('#gCount').textContent=`${Math.min(i+1,n)} / ${n}`}
@@ -383,9 +394,10 @@ function item(i,o){
   const name=String(o.name||'').trim();if(!name)return null;
   const num=v=>typeof v==='number'?v:Number(String(v??'').replace(/[^\d.]/g,''))||0;
   const lft=o.left===undefined||o.left===null||String(o.left).trim()===''?null:num(o.left);
+  const opts=(Array.isArray(o.options)?o.options:[]).map(x=>x&&{names:{en:String(x.name||'').trim(),ku:String(x.name_ku||'').trim(),ar:String(x.name_ar||'').trim()},price:num(x.price)}).filter(x=>x&&x.names.en&&x.price>0);
   const names={en:name,ku:String(o.name_ku||'').trim(),ar:String(o.name_ar||'').trim()},descs={en:String(o.desc||'').trim(),ku:String(o.desc_ku||'').trim(),ar:String(o.desc_ar||'').trim()};
-  return{row:i,names,descs,price:num(o.price),oldPrice:num(o.oldPrice),left:lft,category:String(o.game||o.category||'').trim(),out:o.inStock===false,
-    photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+(o.game||o.category||''))};
+  return{row:i,names,descs,opts,price:num(o.price)||(opts[0]?opts[0].price:0),oldPrice:num(o.oldPrice),left:lft,category:String(o.game||o.category||'').trim(),out:o.inStock===false,
+    photos:String(o.photo||'').split(/[\s,]+/).map(photoURL).filter(Boolean).slice(0,8),hay:low(Object.values(names).join(' ')+' '+Object.values(descs).join(' ')+' '+(o.game||o.category||'')+' '+opts.map(x=>Object.values(x.names).join(' ')).join(' '))};
 }
 function builtIn(){return(Array.isArray(PRODUCTS)?PRODUCTS:[]).map((p,i)=>p?item(i,p):null).filter(Boolean)}
 function parse(res){
