@@ -123,18 +123,30 @@ input:focus,select:focus{border-color:var(--red)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px}
 .chip{flex:none;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px var(--bd);cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 16px #e3161f55}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:clamp(12px,2vw,20px)}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.card:hover{border-color:#e3161f99;box-shadow:0 0 26px #e3161f33}
-.pic{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 50% 55%,#e3161f2e,transparent 62%),#0d0d10}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr));gap:clamp(12px,2vw,22px)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(#18181d,#0f0f12);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:#e3161faa;box-shadow:0 14px 34px #000a,0 0 30px #e3161f33}
+.pic{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;border:0;padding:0;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 50% 55%,#e3161f2e,transparent 62%),#0d0d10}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.06)}
+.pic::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#000d);pointer-events:none}
 .ph{width:46%;height:46%;color:var(--hot);filter:drop-shadow(0 0 10px #e3161fa0)}
-.tags{position:absolute;top:10px;inset-inline-start:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tag{background:#000c;color:#fff;font:700 13px var(--bd);padding:3px 10px;border-radius:8px;border:1px solid #fff3}
-.tag.sale{background:var(--red);border-color:var(--hot);box-shadow:0 0 12px #e3161f88}.tag.few{background:#ffc93c;color:#111;border:0}
-.out .pic img,.out .ph{opacity:.4}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.cat{font-size:14px;color:var(--mut);font-weight:700}.info h3{font:700 18px/1.3 var(--bd)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;z-index:1;padding:6px 11px;border-radius:10px;background:var(--red);color:#fff;font:700 16px/1.1 var(--hd);box-shadow:0 0 18px #e3161fbb}
+.few{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;border-radius:10px;background:#ffc93c;color:#141414;font:700 13px/1.2 var(--bd)}
+.few::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.soldtag{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#000000a8;color:#fff;font:700 19px var(--bd)}
+.out .pic img{filter:grayscale(1)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pr{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.pr b{font:clamp(19px,2.2vw,24px)/1.15 var(--hd);color:var(--hot);white-space:nowrap}
+.pr s{font:600 14px var(--bd);color:var(--mut);white-space:nowrap}
+.save{flex-basis:100%;font:700 13px var(--bd);color:#3fd07a}
+.obtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin-top:6px;border-radius:12px;background:var(--wa);color:#06210f;font:700 15px var(--bd);text-decoration:none;box-shadow:0 0 16px #25d36633}
+.obtn svg{width:19px;height:19px;flex:none}.obtn:hover{filter:brightness(1.1)}
+.obtn.ask{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cat{font-size:13px;color:var(--mut);font-weight:700}.info h3{font:700 17px/1.3 var(--bd)}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font:19px var(--hd);color:var(--hot);margin:auto 0 0}
 .price span{white-space:nowrap}.price s{font:600 15px var(--bd);color:var(--mut);white-space:nowrap}
 .sk{aspect-ratio:.76;border-radius:16px;background:linear-gradient(90deg,var(--card) 30%,#1d1d23 50%,var(--card) 70%) 0 0/300% 100%;animation:sh 1.4s infinite linear}@keyframes sh{to{background-position:-150% 0}}
@@ -243,7 +255,7 @@ en:{code:'en',dir:'ltr',num:'en-US',cur:'IQD',titleTail:'Game statues, figures, 
   count:n=>`${n} product${n===1?'':'s'} in the shop`,emptyH:'New products are on the way',emptyP:'Message us on WhatsApp to ask what we have in the shop right now.',
   noMatch:'Nothing matches your search',noCat:c=>`Nothing in ${c} right now`,askP:'Message us on WhatsApp and ask. We may have it in the shop.',
   loadErr:'The products could not load right now',loadErrP:'Message us on WhatsApp to see what we have.',
-  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',
+  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',save:n=>`You save ${n}`,orderBtn:'Order',askBtn:'Ask',
   contactH:'Contact the shop',contactP:"Ask about a statue or a light box, check if it's in stock or place your order. Send us a message and we'll answer you on WhatsApp.",
   msgWa:'Message us on WhatsApp',waLbl:'WhatsApp',chatWa:'Chat with us on WhatsApp',hoursLbl:'Opening hours',addrLbl:'Address',slogan:'Play more. Live better.',
   see:n=>`See ${n}`,close:'Close',prev:'Previous photo',next:'Next photo',
@@ -257,7 +269,7 @@ ku:{code:'ckb',dir:'rtl',num:'ar-IQ',cur:'دینار',titleTail:'پەیکەر، 
   count:n=>`${n} بەرهەم لە فرۆشگادا`,emptyH:'بەرهەمی نوێ بەڕێوەیە',emptyP:'لە واتسئاپ نامەمان بۆ بنێرە و بپرسە ئێستا چیمان هەیە.',
   noMatch:'هیچ شتێک لەگەڵ گەڕانەکەت ناگونجێت',noCat:c=>`ئێستا هیچ لە ${c} نییە`,askP:'لە واتسئاپ لێمان بپرسە، لەوانەیە لە فرۆشگا هەمانبێت.',
   loadErr:'ئێستا بەرهەمەکان بار نەبوون',loadErrP:'لە واتسئاپ نامەمان بۆ بنێرە بۆ ئەوەی بزانیت چیمان هەیە.',
-  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',
+  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',save:n=>`پاشەکەوت: ${n}`,orderBtn:'داواکردن',askBtn:'پرسیار بکە',
   contactH:'پەیوەندی بە فرۆشگاوە بکە',contactP:'پرسیار دەربارەی پەیکەر یان لایت بۆکس بکە، بزانە بەردەستە یان نا، یان داواکارییەکەت بنێرە. نامەمان بۆ بنێرە و لە واتسئاپ وەڵامت دەدەینەوە.',
   msgWa:'نامە لە واتسئاپ بنێرە',waLbl:'واتسئاپ',chatWa:'لە واتسئاپ قسەمان لەگەڵ بکە',hoursLbl:'کاتی کارکردن',addrLbl:'ناونیشان',slogan:'زیاتر یاری بکە. باشتر بژی.',
   see:n=>`بینینی ${n}`,close:'داخستن',prev:'وێنەی پێشوو',next:'وێنەی دواتر',
@@ -271,7 +283,7 @@ ar:{code:'ar',dir:'rtl',num:'ar-IQ',cur:'د.ع',titleTail:'تماثيل ومجس
   count:n=>`عدد المنتجات في المتجر: ${n}`,emptyH:'منتجات جديدة قادمة قريباً',emptyP:'راسلنا على واتساب لتعرف ما المتوفر حالياً.',
   noMatch:'لا توجد نتائج لبحثك',noCat:c=>`لا يوجد شيء في ${c} حالياً`,askP:'اسألنا على واتساب، قد يكون متوفراً في المتجر.',
   loadErr:'تعذّر تحميل المنتجات الآن',loadErrP:'راسلنا على واتساب لتعرف ما لدينا.',
-  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',
+  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',save:n=>`وفّر ${n}`,orderBtn:'اطلب الآن',askBtn:'اسأل',
   contactH:'تواصل مع المتجر',contactP:'اسأل عن تمثال أو صندوق إضاءة، تأكد من توفره أو اطلب الآن. أرسل لنا رسالة وسنرد عليك عبر واتساب.',
   msgWa:'راسلنا على واتساب',waLbl:'واتساب',chatWa:'تحدث معنا على واتساب',hoursLbl:'أوقات العمل',addrLbl:'العنوان',slogan:'العب أكثر. عش أفضل.',
   see:n=>`عرض ${n}`,close:'إغلاق',prev:'الصورة السابقة',next:'الصورة التالية',
@@ -288,6 +300,7 @@ const descOf=p=>p.descs[lang]||p.descs.en;
 const isOut=p=>p.out||p.left===0;
 const pct=p=>p.oldPrice>p.price&&p.price>0?Math.round((1-p.price/p.oldPrice)*100):0;
 function kind(p){const c=CATICON[low(p.category)];if(c)return c;const t=low(p.category+' '+p.names.en);return /troph|award|cup|medal/.test(t)?'trophy':/light|lamp|neon/.test(t)?'light':/statue|bust|diorama|sculpt/.test(t)?'statue':/figur|action|toy|doll/.test(t)?'figure':'box'}
+const WAICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.5 3 6l-.8 4 4.2-2.2c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8s-4-8-9-8z" fill="currentColor"/></svg>';
 const ico=k=>`<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||ICON.box}</svg>`;
 function waLink(text){let d=String(SHOP.whatsapp).replace(/\D/g,'');if(!d)return'';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='964'+d.slice(1);return'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'')}
 function photoURL(u){
@@ -334,9 +347,11 @@ function render(){
   const by={new:(a,b)=>b.row-a.row,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>nameOf(a).localeCompare(nameOf(b))}[sort];
   const list=products.filter(p=>(cat==='All'||low(p.category)===low(cat))&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort(by);
   if(!list.length){g.innerHTML=`<div class="empty"><h3>${esc(s?t.noMatch:t.noCat(catName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
-  g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p);return `<article class="card${out?' out':''}">
-    <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
-    <div class="info">${p.category?`<span class="cat">${esc(catName(p.category))}</span>`:''}<h3>${esc(nm)}</h3><p class="price">${priceHTML(p)}</p></div></article>`}).join('');
+  g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p),wa=waLink(out?t.again(nm):t.order(nm,p.price>0?money(p.price):''));return `<article class="card${out?' out':''}">
+    <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}${out?`<span class="soldtag">${esc(t.soldOut)}</span>`:`${d?`<span class="badge">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</button>
+    <div class="info">${p.category?`<span class="cat">${esc(catName(p.category))}</span>`:''}<h3>${esc(nm)}</h3>
+      <div class="pr">${p.price>0?`<b>${esc(money(p.price))}</b>${d?`<s>${esc(money(p.oldPrice))}</s><span class="save">${esc(t.save(money(p.oldPrice-p.price)))}</span>`:''}`:`<b>${esc(t.ask)}</b>`}</div>
+      ${wa?`<a class="obtn${out?' ask':''}" href="${esc(wa)}" target="_blank" rel="noopener">${WAICO}${esc(out?t.askBtn:t.orderBtn)}</a>`:''}</div></article>`}).join('');
 }
 
 function openView(row){
