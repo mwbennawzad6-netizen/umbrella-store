@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Media: Advantages and Disadvantages</title>
+<meta name="claude:search" content="A slide-deck website for a university seminar on the advantages and disadvantages of social media. Viewers click, use arrow keys or swipe through 21 slides covering usage statistics, benefits, harms, healthy habits and new rules, with every statistic shown as a phone-style notification naming its source and date. Deep navy title slides, cool white content slides, teal marking advantages and red marking disadvantages. Also called a presentation, pitch deck or seminar slides.">
+
+<meta name="description" content="A seminar presentation on the advantages and disadvantages of social media, with current statistics and sources. Erbil Polytechnic University, first stage.">
+<meta name="theme-color" content="#16203A">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/icons/css/all.min.css">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2-variations'),url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format('woff2-variations'),url(assets/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Atkinson skips the digits so numbers come from Bricolage: its slashed zero reads like a typo to a general audience */
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ink:#16203A; --ink2:#243050; --paper:#F3F5F9; --card:#FFFFFF;
+  --pro:#0B8A77; --pro-soft:#DCF0EB; --con:#E2453C; --con-soft:#FCE5E3;
+  --muted:#5A6380; --line:#DCE1EB; --mist:#AEB8D0;
+  --display:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--ink);font:400 clamp(16px,.55vw + 11px,21px)/1.5 var(--body);display:grid;grid-template-rows:auto 4px 1fr auto;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.04;font-variation-settings:'opsz' 96}
+p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #6FA8FF;outline-offset:3px;border-radius:6px}
+
+/* top bar and progress */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(14px,3vw,36px);color:var(--paper);font-size:.82rem}
+.top .deck{font-family:var(--display);font-weight:700;font-size:1rem;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.top .deck .dot{width:10px;height:10px;border-radius:50%;background:var(--con);box-shadow:0 0 0 3px rgba(226,69,60,.25)}
+.top .who{color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .who b{color:var(--paper);font-weight:700}
+#progress{background:var(--ink2)}
+#progress span{display:block;height:100%;width:0;background:var(--mist);transition:width .45s var(--ease),background-color .3s}
+
+/* stage */
+#deck{position:relative;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(22px,5vh,56px) clamp(18px,5vw,76px);display:none;outline:none;-webkit-overflow-scrolling:touch}
+.slide.on{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.slide[data-side="pro"]{box-shadow:inset 8px 0 0 var(--pro)}
+.slide[data-side="con"]{box-shadow:inset 8px 0 0 var(--con)}
+.wrap{max-width:1200px;min-height:100%;margin:0 auto;display:grid;align-content:center;gap:clamp(18px,3vh,32px)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4.5vw,72px);align-items:center}
+.split.wide-right{grid-template-columns:.9fr 1.1fr}
+
+/* text */
+.side{display:inline-flex;width:fit-content;justify-self:start;align-items:center;gap:8px;font-weight:700;font-size:.85rem;padding:5px 12px 5px 10px;border-radius:999px;margin-bottom:16px}
+.side.pro{background:var(--pro-soft);color:#05624F}
+.side.con{background:var(--con-soft);color:#A92A22}
+.side.mid{background:#E3E8F2;color:var(--ink2)}
+h2{font-size:clamp(2rem,3.4vw + .4rem,3.6rem);margin-bottom:18px;text-wrap:balance}
+.lead{font-size:1.18em;color:var(--ink2);max-width:36ch;margin-bottom:20px}
+.points li{position:relative;padding-left:26px;margin:10px 0;max-width:46ch}
+.points li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--ink2)}
+[data-side="pro"] .points li::before{background:var(--pro)}
+[data-side="con"] .points li::before{background:var(--con)}
+.small{font-size:.8rem;color:var(--muted)}
+.caveat{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:#E8ECF4;border-radius:10px;padding:12px 16px;font-size:.88rem;color:var(--ink2);max-width:52ch}
+.caveat i{margin-top:3px;color:var(--muted)}
+
+/* the notification: stats arrive the way social media speaks */
+.stack{display:grid;gap:14px}
+.note{background:var(--card);border-radius:18px;padding:14px 18px 16px;box-shadow:0 1px 0 rgba(22,32,58,.05),0 14px 34px -16px rgba(22,32,58,.35)}
+.note-head{display:flex;align-items:center;gap:9px;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.note-app{font-weight:700;color:var(--ink)}
+.note-head time{margin-left:auto;white-space:nowrap}
+.app-ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px;background:var(--ink2);flex:none}
+.pro .app-ic,.note.pro .app-ic{background:var(--pro)}
+.con .app-ic,.note.con .app-ic{background:var(--con)}
+.note-stat{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,2.6vw + .3rem,2.9rem);line-height:1.05;letter-spacing:-.02em}
+.note-body{color:var(--ink2);margin-top:4px}
+.slide.on .note{animation:drop .55s var(--ease) both;animation-delay:calc(var(--n,0) * 130ms + 120ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) scale(.98)}to{opacity:1;transform:none}}
+
+/* bars */
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,11em) 1fr 4.2em;align-items:center;gap:12px;font-size:.92rem}
+.bar-track{height:14px;background:#E2E7F0;border-radius:4px;overflow:hidden}
+.bar-fill{display:block;height:100%;width:calc(var(--v) * 1%);background:var(--ink2);border-radius:4px}
+.bar-val{font-weight:700;text-align:right}
+.bars-title{font-weight:700;margin:6px 0 4px}
+
+/* cover and closing (dark) */
+.slide.dark{background:var(--ink);color:var(--paper)}
+.cover h1{font-size:clamp(3.4rem,8.5vw,8.4rem);line-height:.92;letter-spacing:-.04em}
+.cover .sub{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1.9vw + .4rem,2.1rem);margin-top:16px;line-height:1.15;color:#DCE3F2}
+.cover .uni{color:var(--mist);margin-bottom:22px;font-size:.95rem}
+.cover .uni b{color:var(--paper)}
+.cover .twin{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.cover .twin span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+.cover .twin .p{background:rgba(11,138,119,.22);color:#7FE0CC}
+.cover .twin .c{background:rgba(226,69,60,.2);color:#FFAAA3}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 24px;margin-top:8px}
+.people li{padding:3px 0}
+.credits{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;border-top:1px solid rgba(174,184,208,.25);padding-top:18px}
+.credits .lbl{color:var(--mist);font-size:.82rem;margin-bottom:4px}
+.credits .sup{font-family:var(--display);font-weight:700;font-size:1.35rem}
+.dark .note{background:#F7F8FB}
+.dark .note-body{color:var(--ink2)}
+.dark .note .demo{font-weight:700;color:var(--ink);font-size:1rem}
+.hint{color:var(--mist);font-size:.8rem;display:flex;align-items:center;gap:8px}
+
+/* contents */
+.parts{display:grid;gap:12px;max-width:900px}
+.parts li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;background:var(--card);border-radius:14px;padding:14px 20px;box-shadow:0 10px 26px -20px rgba(22,32,58,.5)}
+.parts .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--ink);color:var(--paper)}
+.parts .t{font-weight:700;font-size:1.08em}
+.parts .p{color:var(--muted);font-size:.9rem;text-align:right}
+.parts li.pro .num{background:var(--pro)}
+.parts li.con .num{background:var(--con)}
+
+/* platform types */
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.types div{background:var(--card);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.types b{display:block;font-size:.95rem}
+.types span{color:var(--muted);font-size:.86rem}
+
+/* balance table */
+.balance{display:grid;gap:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(22,32,58,.55)}
+.balance .row{display:grid;grid-template-columns:1fr minmax(9rem,13rem) 1fr;align-items:stretch;border-top:1px solid var(--line)}
+.balance .row:first-child{border-top:0}
+.balance .row > *{padding:14px 18px}
+.balance .head{font-weight:700;font-size:.9rem}
+.balance .head .g{color:#05624F}
+.balance .head .b{color:#A92A22}
+.balance .f{font-family:var(--display);font-weight:700;text-align:center;background:#EEF1F7;display:grid;place-items:center}
+.balance .g{border-left:6px solid var(--pro)}
+.balance .b{border-right:6px solid var(--con);text-align:right}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tip{background:var(--card);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.tip i{font-size:1.2rem;color:var(--pro);margin-bottom:8px;display:block}
+.tip h3{font-size:1.15rem;margin-bottom:4px;letter-spacing:-.01em}
+.tip p{font-size:.9rem;color:var(--ink2)}
+.tip .by{display:block;margin-top:6px;font-size:.76rem;color:var(--muted)}
+
+/* timeline (a real sequence) */
+.timeline{position:relative;display:grid;gap:16px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.timeline li{position:relative;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
+.timeline li::before{content:"";position:absolute;left:-26px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--paper)}
+.timeline time{font-weight:700;color:var(--muted);font-size:.85rem}
+.timeline h3{font-size:1.2rem;margin:2px 0 4px;letter-spacing:-.01em}
+.timeline p{font-size:.92rem;color:var(--ink2)}
+
+/* conclusion */
+.statement{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw + .3rem,4.2rem);line-height:1.04;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+.takeaways{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:8px}
+.takeaways li{border-top:3px solid var(--ink);padding-top:10px}
+.takeaways li.g{border-color:var(--pro)}
+.takeaways li.b{border-color:var(--con)}
+.quote{font-size:1.05rem;color:var(--ink2);border-left:4px solid var(--mist);padding-left:14px;max-width:60ch}
+
+/* thanks */
+.thanks h2{font-size:clamp(3.4rem,9vw,8rem);letter-spacing:-.04em;margin-bottom:6px}
+.thanks .q{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.4vw,2.2rem);color:#DCE3F2}
+
+/* sources */
+.sources{columns:2;column-gap:40px;font-size:.8rem;line-height:1.45}
+.sources li{break-inside:avoid;margin:0 0 9px;padding-left:0}
+.sources a{text-decoration-color:var(--mist);text-underline-offset:2px;word-break:break-word}
+.sources .s{font-weight:700}
+
+/* controls */
+.controls{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,3vw,36px);padding-bottom:max(8px,env(safe-area-inset-bottom));color:var(--paper)}
+.controls .part{color:var(--mist);font-size:.82rem;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.controls button{width:44px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ink2);transition:background-color .2s}
+.controls button:hover{background:#34426A}
+.controls button:disabled{opacity:.35;cursor:default}
+#count{font-variant-numeric:tabular-nums;font-size:.9rem;min-width:4.2em;text-align:center}
+
+@media (max-width:900px){
+  .split,.split.wide-right{grid-template-columns:1fr}
+  .tips{grid-template-columns:1fr 1fr}
+  .credits{grid-template-columns:1fr}
+  .sources{columns:1}
+  .lead{max-width:none}
+}
+@media (max-width:600px){
+  .slide{padding:22px 16px 28px 22px}
+  .slide[data-side]{box-shadow:inset 5px 0 0 var(--pro)}
+  .slide[data-side="con"]{box-shadow:inset 5px 0 0 var(--con)}
+  .slide[data-side="mid"]{box-shadow:none}
+  .wrap{align-content:start}
+  .tips,.takeaways,.types{grid-template-columns:1fr}
+  .balance .row{grid-template-columns:1fr 1fr;grid-template-areas:"f f" "g b"}
+  .balance .row.head{grid-template-areas:"g b"}
+  .balance .g{grid-area:g}
+  .balance .b{grid-area:b}
+  .balance .f{grid-area:f;padding:8px 14px}
+  .balance .head .f{display:none}
+  .balance .row > *{padding:12px 14px}
+  .top .deck span.full{display:none}
+  .controls .part{display:none}
+  .controls{justify-content:space-between}
+  .bar-row{grid-template-columns:7.5em 1fr 3.6em;font-size:.85rem}
+  .parts .p{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  html,body{height:auto;overflow:visible;display:block;background:#fff}
+  .top,#progress,.controls{display:none}
+  #deck{overflow:visible}
+  .slide{display:block!important;position:relative;inset:auto;height:100vh;page-break-after:always;overflow:hidden}
+  .slide .note{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="deck"><span class="dot" aria-hidden="true"></span><span>Social media<span class="full">: advantages and disadvantages</span></span></div>
+  <div class="who" id="who" aria-live="polite"></div>
+</header>
+<div id="progress" aria-hidden="true"><span></span></div>
+
+<main id="deck" aria-roledescription="slide deck">
+
+<!-- 1. Cover -->
+<section class="slide dark cover" data-who="All presenters" data-part="Title" aria-label="Slide 1: Title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="uni"><b>Erbil Polytechnic University</b><br>First stage seminar</p>
+        <h1>Social<br>media</h1>
+        <p class="sub">Two sides of the same screen: its advantages and disadvantages</p>
+        <div class="twin"><span class="p"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Advantages</span><span class="c"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantages</span></div>
+      </div>
+      <div class="stack" aria-label="Example notifications showing both sides">
+        <figure class="note pro" style="--n:0">
+          <div class="note-head"><span class="app-ic"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><span class="note-app">Family group</span><time>now</time></div>
+          <p class="demo">Mum shared 12 photos from the wedding</p>
+        </figure>
+        <figure class="note pro" style="--n:1">
+          <div class="note-head"><span class="app-ic"><i class="fa-solid fa-play" aria-hidden="true"></i></span><span class="note-app">Saved lesson</span><time>2 min ago</time></div>
+          <p class="demo">Statistics, part 4: sampling explained</p>
+        </figure>
+        <figure class="note con" style="--n:2">
+          <div class="note-head"><span class="app-ic"><i class="fa-solid fa-gift" aria-hidden="true"></i></span><span class="note-app">Unknown account</span><time>5 min ago</time></div>
+          <p class="demo">You won a new phone! Tap the link to claim it</p>
+        </figure>
+        <figure class="note con" style="--n:3">
+          <div class="note-head"><span class="app-ic"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span><span class="note-app">Screen time</span><time>11:58 PM</time></div>
+          <p class="demo">You spent 4 h 12 min on social apps today</p>
+        </figure>
+      </div>
+    </div>
+    <div class="credits">
+      <div>
+        <p class="lbl">Presented by</p>
+        <ul class="people">
+          <li>Yousif Yaqoob</li><li>Shahzad Imad</li><li>Haval Maqsood</li><li>Darbast Haji Abdullah</li><li>Mubin Nawzad</li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">Supervised by</p>
+        <p class="sup">Dr. Nahla</p>
+      </div>
+    </div>
+    <p class="hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Use the arrow keys, the buttons below, or swipe to move between slides</p>
+  </div>
+</section>
+
+<!-- 2. Contents -->
+<section class="slide" data-side="mid" data-who="Yousif Yaqoob" data-part="Contents" aria-label="Slide 2: Contents">
+  <div class="wrap">
+    <div>
+      <h2>What we will cover</h2>
+      <p class="lead">Five parts, one presenter each.</p>
+    </div>
+    <ol class="parts">
+      <li><span class="num">1</span><span class="t">Introduction: social media in numbers</span><span class="p">Yousif Yaqoob</span></li>
+      <li class="pro"><span class="num">2</span><span class="t">Advantages</span><span class="p">Shahzad Imad</span></li>
+      <li class="con"><span class="num">3</span><span class="t">Disadvantages: health and habits</span><span class="p">Haval Maqsood</span></li>
+      <li class="con"><span class="num">4</span><span class="t">Disadvantages: trust and safety</span><span class="p">Darbast Haji Abdullah</span></li>
+      <li><span class="num">5</span><span class="t">Finding the balance, and conclusion</span><span class="p">Mubin Nawzad</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. What is social media -->
+<section class="slide" data-side="mid" data-who="Yousif Yaqoob" data-part="Part 1: Introduction" aria-label="Slide 3: What is social media?">
+  <div class="wrap split">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Introduction</p>
+      <h2>What is social media?</h2>
+      <p class="lead">Websites and apps where people create and share content, react to it, and connect with each other.</p>
+      <div class="types">
+        <div><b>Social networks</b><span>Facebook, Instagram, Snapchat</span></div>
+        <div><b>Video</b><span>YouTube, TikTok</span></div>
+        <div><b>Messaging</b><span>WhatsApp, Messenger, Telegram</span></div>
+        <div><b>Professional</b><span>LinkedIn</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <figure class="note" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-users" aria-hidden="true"></i></span><span class="note-app">Meta</span><time>Sep 2026</time></div>
+        <p class="note-stat">3.64 billion</p>
+        <p class="note-body">people use Facebook, Instagram, WhatsApp or Messenger every day</p>
+      </figure>
+      <figure class="note" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span><span class="note-app">Instagram</span><time>Sep 2025</time></div>
+        <p class="note-stat">3 billion</p>
+        <p class="note-body">monthly users, confirmed by Meta</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. In numbers -->
+<section class="slide" data-side="mid" data-who="Yousif Yaqoob" data-part="Part 1: Introduction" aria-label="Slide 4: Social media in numbers">
+  <div class="wrap split">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Introduction</p>
+      <h2>Social media in numbers</h2>
+      <p class="lead">About 7 in 10 people on Earth now have a social media identity.</p>
+      <p class="bars-title">Main reasons people use it</p>
+      <div class="bars">
+        <div class="bar-row"><span>Keeping in touch with friends and family</span><span class="bar-track"><span class="bar-fill" style="--v:49"></span></span><span class="bar-val">49.0%</span></div>
+        <div class="bar-row"><span>Filling spare time</span><span class="bar-track"><span class="bar-fill" style="--v:39.3"></span></span><span class="bar-val">39.3%</span></div>
+        <div class="bar-row"><span>Reading news</span><span class="bar-track"><span class="bar-fill" style="--v:30.1"></span></span><span class="bar-val">30.1%</span></div>
+      </div>
+      <p class="small" style="margin-top:8px">Internet users, GWI survey via DataReportal, April 2026</p>
+    </div>
+    <div class="stack">
+      <figure class="note" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i></span><span class="note-app">DataReportal</span><time>Oct 2026</time></div>
+        <p class="note-stat">5.81 billion</p>
+        <p class="note-body">social media user identities, 69.9% of the world's population</p>
+      </figure>
+      <figure class="note" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-clock" aria-hidden="true"></i></span><span class="note-app">GWI via Meltwater</span><time>Oct 2026</time></div>
+        <p class="note-stat">2 h 45 min</p>
+        <p class="note-body">a day on social media and online video (19 h 18 min a week)</p>
+      </figure>
+      <figure class="note" style="--n:2">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="note-app">DataReportal</span><time>Oct 2025</time></div>
+        <p class="note-stat">6.75</p>
+        <p class="note-body">different platforms used by a typical person each month</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Iraq and young people -->
+<section class="slide" data-side="mid" data-who="Yousif Yaqoob" data-part="Part 1: Introduction" aria-label="Slide 5: Iraq and young people">
+  <div class="wrap split">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Introduction</p>
+      <h2>Closer to home, and among the young</h2>
+      <p class="bars-title">Share of Iraq's population each platform's ads can reach</p>
+      <div class="bars">
+        <div class="bar-row"><span>YouTube</span><span class="bar-track"><span class="bar-fill" style="--v:55.1"></span></span><span class="bar-val">55.1%</span></div>
+        <div class="bar-row"><span>Instagram</span><span class="bar-track"><span class="bar-fill" style="--v:44.9"></span></span><span class="bar-val">44.9%</span></div>
+        <div class="bar-row"><span>Facebook</span><span class="bar-track"><span class="bar-fill" style="--v:42.4"></span></span><span class="bar-val">42.4%</span></div>
+        <div class="bar-row"><span>Snapchat</span><span class="bar-track"><span class="bar-fill" style="--v:40.2"></span></span><span class="bar-val">40.2%</span></div>
+      </div>
+      <p class="small" style="margin-top:8px">DataReportal, Digital 2027: Iraq, Nov 2026. Ad reach counts audiences, not confirmed active users.</p>
+    </div>
+    <div class="stack">
+      <figure class="note" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><span class="note-app">DataReportal: Iraq</span><time>Nov 2026</time></div>
+        <p class="note-stat">87.3%</p>
+        <p class="note-body">of people in Iraq use the internet (42.1 million), above the world average of 73.9%</p>
+      </figure>
+      <figure class="note" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i></span><span class="note-app">Pew Research Center</span><time>Dec 2025</time></div>
+        <p class="note-stat">40%</p>
+        <p class="note-body">of US teens say they are online "almost constantly", up from 24% ten years ago</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Connection -->
+<section class="slide" data-side="pro" data-who="Shahzad Imad" data-part="Part 2: Advantages" aria-label="Slide 6: Staying connected">
+  <div class="wrap split">
+    <div>
+      <p class="side pro"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Advantage</p>
+      <h2>Staying connected</h2>
+      <ul class="points">
+        <li>Family and friends are one message away, even in another country</li>
+        <li>People find communities that share their interests or problems</li>
+        <li>Support from others during hard times</li>
+        <li>A place to be creative: 63% of US teens say so</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note pro" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i></span><span class="note-app">Pew Research Center</span><time>Apr 2025</time></div>
+        <p class="note-stat">74%</p>
+        <p class="note-body">of US teens say social media makes them feel more connected to their friends' lives</p>
+      </figure>
+      <figure class="note pro" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-hands-holding-circle" aria-hidden="true"></i></span><span class="note-app">Pew Research Center</span><time>Apr 2025</time></div>
+        <p class="note-stat">52%</p>
+        <p class="note-body">say it gives them people who support them through tough times (67% said so in 2022)</p>
+      </figure>
+      <figure class="note pro" style="--n:2">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span><span class="note-app">Holdren et al., cancer support study</span><time>2023</time></div>
+        <p class="note-stat">40%</p>
+        <p class="note-body">of members of Facebook cancer support groups had no other source of support</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Learning, business, jobs -->
+<section class="slide" data-side="pro" data-who="Shahzad Imad" data-part="Part 2: Advantages" aria-label="Slide 7: Learning, business and jobs">
+  <div class="wrap split">
+    <div>
+      <p class="side pro"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Advantage</p>
+      <h2>Learning, business and jobs</h2>
+      <ul class="points">
+        <li>Free tutorials add to lectures, in subjects like accounting, statistics and languages</li>
+        <li>Home shops sell through Instagram and WhatsApp without paying rent</li>
+        <li>New careers: content creators, marketers, designers</li>
+        <li>Finding jobs and building contacts on LinkedIn</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note pro" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span class="note-app">Study for YouTube by Livity</span><time>Sep 2025</time></div>
+        <p class="note-stat">74%</p>
+        <p class="note-body">of European teens (13–18) used YouTube to learn something for school</p>
+      </figure>
+      <figure class="note pro" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-shop" aria-hidden="true"></i></span><span class="note-app">Meta</span><time>Aug 2026</time></div>
+        <p class="note-stat">500 million+</p>
+        <p class="note-body">small businesses use Facebook, Instagram and WhatsApp (Meta's own estimate)</p>
+      </figure>
+      <figure class="note pro" style="--n:2">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span><span class="note-app">Goldman Sachs Research</span><time>Apr 2023</time></div>
+        <p class="note-stat">$250 billion</p>
+        <p class="note-body">creator economy in 2023, projected to reach about $480 billion by 2027</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. News, help, voice -->
+<section class="slide" data-side="pro" data-who="Shahzad Imad" data-part="Part 2: Advantages" aria-label="Slide 8: News, help and a voice">
+  <div class="wrap split">
+    <div>
+      <p class="side pro"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> Advantage</p>
+      <h2>News, help and a voice</h2>
+      <ul class="points">
+        <li>News reaches people within minutes</li>
+        <li>Emergency agencies can warn and guide people fast</li>
+        <li>One campaign can reach millions and raise money for a cause</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note pro" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span><span class="note-app">Reuters Institute</span><time>Jun 2025</time></div>
+        <p class="note-stat">54% vs 50%</p>
+        <p class="note-body">In the US, more people got news from social and video networks than from TV, for the first time</p>
+      </figure>
+      <figure class="note pro" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-house-crack" aria-hidden="true"></i></span><span class="note-app">NHESS journal</span><time>Jun 2025</time></div>
+        <p class="note-stat">37 minutes</p>
+        <p class="note-body">after the 2023 Türkiye earthquake, the disaster agency AFAD posted its first update</p>
+      </figure>
+      <figure class="note pro" style="--n:2">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-bucket" aria-hidden="true"></i></span><span class="note-app">ALS Association</span><time>2014</time></div>
+        <p class="note-stat">$115 million</p>
+        <p class="note-body">raised by the Ice Bucket Challenge, with 17 million people taking part</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Mental health -->
+<section class="slide" data-side="con" data-who="Haval Maqsood" data-part="Part 3: Disadvantages, health and habits" aria-label="Slide 9: Mental health">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Mental health</h2>
+      <ul class="points">
+        <li>Heavy use is linked to symptoms of depression and anxiety</li>
+        <li>Problematic use means losing control, feeling bad when offline and neglecting other things</li>
+        <li>Girls are affected more: 13% compared with 9% of boys</li>
+      </ul>
+      <p class="caveat"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>A link, not proof of cause. The US National Academies (2023) found not enough evidence that social media causes changes in teen health across the population.</span></p>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span><span class="note-app">WHO Europe</span><time>Sep 2024</time></div>
+        <p class="note-stat">7% → 11%</p>
+        <p class="note-body">rise in problematic social media use among adolescents, 2018 to 2022 (280,000 young people, 44 countries)</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span><span class="note-app">US Surgeon General</span><time>2023</time></div>
+        <p class="note-stat">3+ hours</p>
+        <p class="note-body">a day is linked to double the risk of depression and anxiety symptoms in young people</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Addiction, sleep, focus -->
+<section class="slide" data-side="con" data-who="Haval Maqsood" data-part="Part 3: Disadvantages, health and habits" aria-label="Slide 10: Addiction, sleep and focus">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Addiction, sleep and focus</h2>
+      <ul class="points">
+        <li>Endless feeds and autoplay make it hard to stop</li>
+        <li>Scrolling late at night cuts into sleep</li>
+        <li>Screens in class pull attention away from learning</li>
+        <li>2 h 45 min a day adds up to about 42 full days a year</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-bed" aria-hidden="true"></i></span><span class="note-app">Public Health Agency of Canada</span><time>Aug 2024</time></div>
+        <p class="note-stat">2.43×</p>
+        <p class="note-body">the odds of not getting enough sleep for students with problematic use (12,557 students)</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-school" aria-hidden="true"></i></span><span class="note-app">OECD PISA 2022</span><time>Dec 2023</time></div>
+        <p class="note-stat">65%</p>
+        <p class="note-body">of 15-year-olds were distracted by their own devices in maths class (phones and screens in general)</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Comparison and loneliness -->
+<section class="slide" data-side="con" data-who="Haval Maqsood" data-part="Part 3: Disadvantages, health and habits" aria-label="Slide 11: Comparison and loneliness">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Comparison and loneliness</h2>
+      <ul class="points">
+        <li>Feeds show the best moments of other people's lives</li>
+        <li>Comparing looks can hurt how we see our own bodies</li>
+        <li>Time online can replace time spent together in person</li>
+        <li>People using it 2+ hours a day were twice as likely to feel isolated</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span><span class="note-app">US Surgeon General</span><time>2023</time></div>
+        <p class="note-stat">46%</p>
+        <p class="note-body">of US teens aged 13–17 say social media makes them feel worse about their bodies</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span><span class="note-app">US Surgeon General, loneliness advisory</span><time>May 2023</time></div>
+        <p class="note-stat">60 → 20 min</p>
+        <p class="note-body">a day spent with friends in person, from about two decades ago to 2020</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Fake news -->
+<section class="slide" data-side="con" data-who="Darbast Haji Abdullah" data-part="Part 4: Disadvantages, trust and safety" aria-label="Slide 12: Fake news">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Fake news spreads fast</h2>
+      <ul class="points">
+        <li>Anyone can post, and no editor checks it first</li>
+        <li>Surprising false stories get shared more than true ones</li>
+        <li>People, not bots, spread most of it</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-retweet" aria-hidden="true"></i></span><span class="note-app">MIT study in Science</span><time>Mar 2018</time></div>
+        <p class="note-stat">70%</p>
+        <p class="note-body">more likely to be reshared: false news compared with true news on Twitter</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span><span class="note-app">Reuters Institute</span><time>Jun 2025</time></div>
+        <p class="note-stat">58%</p>
+        <p class="note-body">of people across 48 countries and territories worry about telling what is real from fake online</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Privacy and scams -->
+<section class="slide" data-side="con" data-who="Darbast Haji Abdullah" data-part="Part 4: Disadvantages, trust and safety" aria-label="Slide 13: Privacy and scams">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Privacy and scams</h2>
+      <ul class="points">
+        <li>Apps collect data on what we like, watch and do</li>
+        <li>Fake shops, fake prizes and fake investment offers</li>
+        <li>Young adults are among the most exposed</li>
+        <li>In 2019 Facebook was fined a record $5 billion over privacy</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span class="note-app">US Federal Trade Commission</span><time>Apr 2026</time></div>
+        <p class="note-stat">$2.1 billion</p>
+        <p class="note-body">lost by Americans in 2025 to scams that started on social media, 8 times more than in 2020</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span><span class="note-app">US Federal Trade Commission</span><time>Apr 2026</time></div>
+        <p class="note-stat">40%</p>
+        <p class="note-body">of 18–29-year-olds who reported losing money to a scam said it began on social media</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Cyberbullying -->
+<section class="slide" data-side="con" data-who="Darbast Haji Abdullah" data-part="Part 4: Disadvantages, trust and safety" aria-label="Slide 14: Cyberbullying">
+  <div class="wrap split">
+    <div>
+      <p class="side con"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Disadvantage</p>
+      <h2>Cyberbullying</h2>
+      <ul class="points">
+        <li>Insults, false rumours and threats</li>
+        <li>It can follow you home, at any time of day</li>
+        <li>People who are online almost constantly face more of it: 53% compared with 40%</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note con" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i></span><span class="note-app">Pew Research Center</span><time>Dec 2022</time></div>
+        <p class="note-stat">46%</p>
+        <p class="note-body">of US teens have experienced at least one form of cyberbullying</p>
+      </figure>
+      <figure class="note con" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-comment-slash" aria-hidden="true"></i></span><span class="note-app">Pew Research Center</span><time>Dec 2022</time></div>
+        <p class="note-stat">32% and 22%</p>
+        <p class="note-body">were called offensive names, and had false rumours spread about them</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 15. Balance -->
+<section class="slide" data-side="mid" data-who="Mubin Nawzad" data-part="Part 5: Finding the balance" aria-label="Slide 15: The same feature, two sides">
+  <div class="wrap">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Finding the balance</p>
+      <h2>The same feature has two sides</h2>
+    </div>
+    <div class="balance" role="table" aria-label="Advantages and disadvantages of each feature">
+      <div class="row head" role="row"><span class="g" role="columnheader">The good</span><span class="f" role="columnheader">Feature</span><span class="b" role="columnheader">The bad</span></div>
+      <div class="row" role="row"><span class="g" role="cell">Family and friends are a message away</span><span class="f" role="cell">Staying in touch</span><span class="b" role="cell">Less time together in person</span></div>
+      <div class="row" role="row"><span class="g" role="cell">Free lessons and tutorials</span><span class="f" role="cell">Endless content</span><span class="b" role="cell">Lost sleep and distraction</span></div>
+      <div class="row" role="row"><span class="g" role="cell">Small shops find customers</span><span class="f" role="cell">Huge reach</span><span class="b" role="cell">Scammers find victims too</span></div>
+      <div class="row" role="row"><span class="g" role="cell">Warnings spread in minutes</span><span class="f" role="cell">Speed</span><span class="b" role="cell">False news spreads faster</span></div>
+      <div class="row" role="row"><span class="g" role="cell">Campaigns raise millions</span><span class="f" role="cell">A public voice</span><span class="b" role="cell">Bullying and harassment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. Does using less help -->
+<section class="slide" data-side="mid" data-who="Mubin Nawzad" data-part="Part 5: Finding the balance" aria-label="Slide 16: Does using less help?">
+  <div class="wrap split">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-flask" aria-hidden="true"></i> Finding the balance</p>
+      <h2>Does using less help?</h2>
+      <p class="lead">Yes, a little. You don't have to quit.</p>
+      <ul class="points">
+        <li>Experiments that cut use to about 30 minutes a day show real gains</li>
+        <li>A review of 32 studies found the benefit is real but small</li>
+        <li>How we use it matters as much as how long</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <figure class="note pro" style="--n:0">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-flask" aria-hidden="true"></i></span><span class="note-app">University of Pennsylvania</span><time>2018</time></div>
+        <p class="note-stat">30 min a day</p>
+        <p class="note-body">for 3 weeks reduced loneliness and depression in 143 university students</p>
+      </figure>
+      <figure class="note pro" style="--n:1">
+        <div class="note-head"><span class="app-ic"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i></span><span class="note-app">JAMA Network Open, via NPR</span><time>Dec 2025</time></div>
+        <p class="note-stat">−24%</p>
+        <p class="note-body">depression symptoms after young adults cut use from 2 hours to 30 minutes for one week</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 17. Habits -->
+<section class="slide" data-side="mid" data-who="Mubin Nawzad" data-part="Part 5: Finding the balance" aria-label="Slide 17: Habits that help">
+  <div class="wrap">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Finding the balance</p>
+      <h2>Six habits that help</h2>
+    </div>
+    <div class="tips">
+      <div class="tip"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><h3>Set a daily limit</h3><p>Leave time for sleep, exercise, study and people.</p><span class="by">APA, US Surgeon General</span></div>
+      <div class="tip"><i class="fa-solid fa-moon" aria-hidden="true"></i><h3>No phone in bed</h3><p>Keep devices out of the bedroom and aim for 8 hours of sleep.</p><span class="by">APA, UNICEF</span></div>
+      <div class="tip"><i class="fa-solid fa-user-minus" aria-hidden="true"></i><h3>Clean up your feed</h3><p>Unfollow accounts that make you compare your looks or life.</p><span class="by">APA</span></div>
+      <div class="tip"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h3>Check before you share</h3><p>Stop, investigate the source, find better coverage, trace it to the original.</p><span class="by">SIFT method, University of Washington</span></div>
+      <div class="tip"><i class="fa-solid fa-lock" aria-hidden="true"></i><h3>Lock your accounts</h3><p>Turn on two-factor authentication and check your privacy settings.</p><span class="by">CISA (US cybersecurity agency)</span></div>
+      <div class="tip"><i class="fa-solid fa-hand" aria-hidden="true"></i><h3>Speak up</h3><p>Report bullying and talk to someone you trust when it hurts.</p><span class="by">US Surgeon General</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18. Rules -->
+<section class="slide" data-side="mid" data-who="Mubin Nawzad" data-part="Part 5: Finding the balance" aria-label="Slide 18: Rules are changing">
+  <div class="wrap split wide-right">
+    <div>
+      <p class="side mid"><i class="fa-solid fa-gavel" aria-hidden="true"></i> Finding the balance</p>
+      <h2>Platforms and governments are changing the rules</h2>
+      <p class="caveat"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>No independent study has yet shown that these rules improve young people's well-being.</span></p>
+    </div>
+    <ol class="timeline">
+      <li><time>September 2024</time><h3>Instagram Teen Accounts</h3><p>Private by default, a reminder after 60 minutes a day, and a sleep mode from 10 pm to 7 am. Available worldwide, including Iraq, by June 2025.</p></li>
+      <li><time>July 2025</time><h3>European Union guidelines</h3><p>Under the Digital Services Act, minors' accounts should be private by default, with autoplay, streaks and push notifications off.</p></li>
+      <li><time>10 December 2025</time><h3>Australia's minimum age of 16</h3><p>Ten platforms must stop under-16s from having accounts, with fines up to about AUD 49.5 million. About 4.7 million accounts were restricted in the first weeks.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 19. Conclusion -->
+<section class="slide" data-side="mid" data-who="Mubin Nawzad" data-part="Part 5: Conclusion" aria-label="Slide 19: Conclusion">
+  <div class="wrap">
+    <p class="side mid"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Conclusion</p>
+    <p class="statement">Social media is a tool. What it does to us depends on how, and how much, we use it.</p>
+    <ul class="takeaways">
+      <li class="g">Use it to connect, learn and build a business or career</li>
+      <li class="b">Heavy, uncontrolled use is where most of the harm is found</li>
+      <li class="b">Protect your sleep and privacy, and check before you share</li>
+      <li>We found no national survey of how young people in Iraq use social media, so a study at our university could help fill that gap</li>
+    </ul>
+    <p class="quote">The American Psychological Association puts it simply: social media is "not inherently beneficial or harmful" to young people. (Health advisory, May 2023)</p>
+  </div>
+</section>
+
+<!-- 20. Thank you -->
+<section class="slide dark thanks" data-who="All presenters" data-part="Thank you" aria-label="Slide 20: Thank you">
+  <div class="wrap">
+    <div>
+      <h2>Thank you</h2>
+      <p class="q">Any questions?</p>
+    </div>
+    <div class="credits">
+      <div>
+        <p class="lbl">Presented by</p>
+        <ul class="people">
+          <li>Yousif Yaqoob</li><li>Shahzad Imad</li><li>Haval Maqsood</li><li>Darbast Haji Abdullah</li><li>Mubin Nawzad</li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">Supervised by</p>
+        <p class="sup">Dr. Nahla</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21. Sources -->
+<section class="slide" data-side="mid" data-who="All presenters" data-part="Sources" aria-label="Slide 21: Sources">
+  <div class="wrap" style="align-content:start">
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><span class="s">DataReportal, We Are Social, Meltwater.</span> Digital 2027 Global Overview Report, Oct 2026. <a href="https://datareportal.com/reports/digital-2027-global-overview-report">datareportal.com</a></li>
+      <li><span class="s">DataReportal.</span> Digital 2026: two in three people use social media, Oct 2025. <a href="https://datareportal.com/reports/digital-2026-two-in-three-people-use-social-media">datareportal.com</a></li>
+      <li><span class="s">DataReportal.</span> Digital 2026 Mid-Year Global Update, Apr 2026. <a href="https://datareportal.com/reports/digital-2026-mid-year-global-update-report">datareportal.com</a></li>
+      <li><span class="s">Meltwater.</span> Digital 2027 (GWI time-spent data), Oct 2026. <a href="https://www.meltwater.com/en/blog/digital-2027">meltwater.com</a></li>
+      <li><span class="s">DataReportal.</span> Digital 2027: Iraq, Nov 2026. <a href="https://datareportal.com/reports/digital-2027-iraq">datareportal.com</a></li>
+      <li><span class="s">Meta.</span> Third Quarter 2026 Results, Oct 2026. <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">investor.atmeta.com</a></li>
+      <li><span class="s">TechCrunch.</span> Instagram now has 3 billion monthly active users, Sep 2025. <a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">techcrunch.com</a></li>
+      <li><span class="s">Pew Research Center.</span> Teens, Social Media and AI Chatbots 2025, Dec 2025. <a href="https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/">pewresearch.org</a></li>
+      <li><span class="s">Pew Research Center.</span> Teens, Social Media and Mental Health, Apr 2025. <a href="https://www.pewresearch.org/internet/2025/04/22/teens-social-media-and-mental-health/">pewresearch.org</a></li>
+      <li><span class="s">Holdren et al.</span> Facebook cancer peer-support groups study, 2023. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10117532">pmc.ncbi.nlm.nih.gov</a></li>
+      <li><span class="s">YouTube (study by Livity).</span> YouTube for education in Europe, Sep 2025. <a href="https://blog.youtube/news-and-events/eu-youtube-for-education-study-2025/">blog.youtube</a></li>
+      <li><span class="s">Meta.</span> Businesses using Meta platforms, 2026. <a href="https://www.meta.com/actions/economic-contribution/businesses-using-meta-platforms/">meta.com</a></li>
+      <li><span class="s">Goldman Sachs Research.</span> The creator economy could approach half a trillion dollars by 2027, Apr 2023. <a href="https://www.goldmansachs.com/insights/articles/the-creator-economy-could-approach-half-a-trillion-dollars-by-2027">goldmansachs.com</a></li>
+      <li><span class="s">Reuters Institute.</span> Digital News Report 2025, Jun 2025. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary">reutersinstitute.politics.ox.ac.uk</a></li>
+      <li><span class="s">Natural Hazards and Earth System Sciences.</span> Social media in the 2023 Türkiye earthquakes, Jun 2025. <a href="https://nhess.copernicus.org/articles/25/2031/2025/">nhess.copernicus.org</a></li>
+      <li><span class="s">ALS Association.</span> The Ice Bucket Challenge. <a href="https://www.als.org/IBC">als.org</a></li>
+      <li><span class="s">US National Academies.</span> Social media and adolescent health, Dec 2023. <a href="https://www.nationalacademies.org/news/2023/12/to-minimize-harms-and-maximize-benefits-of-social-media-to-adolescent-health-new-report-recommends-setting-industrywide-standards-new-protections-against-harassment">nationalacademies.org</a></li>
+      <li><span class="s">WHO Regional Office for Europe.</span> Teens, screens and mental health, Sep 2024. <a href="https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health">who.int</a></li>
+      <li><span class="s">US Surgeon General.</span> Advisory on social media and youth mental health, 2023. <a href="https://www.hhs.gov/surgeongeneral/priorities/youth-mental-health/social-media">hhs.gov</a></li>
+      <li><span class="s">Public Health Agency of Canada.</span> Social media and sleep among adolescents, Aug 2024. <a href="https://www.canada.ca/en/public-health/services/reports-publications/health-promotion-chronic-disease-prevention-canada-research-policy-practice/vol-44-no-7-8-2024/social-media-sleep-health-among-adolescents-canada.html">canada.ca</a></li>
+      <li><span class="s">Education Week.</span> Digital distractions in class linked to lower performance (OECD PISA 2022), Dec 2023. <a href="https://edweek.org/leadership/digital-distractions-in-class-linked-to-lower-academic-performance/2023/12">edweek.org</a></li>
+      <li><span class="s">PBS NewsHour.</span> Surgeon General advisory on loneliness, May 2023. <a href="https://www.pbs.org/newshour/health/loneliness-poses-health-risks-as-deadly-as-smoking-u-s-surgeon-general-says">pbs.org</a></li>
+      <li><span class="s">MIT News.</span> False news travels faster than true stories (Vosoughi, Roy and Aral, Science), Mar 2018. <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308">news.mit.edu</a></li>
+      <li><span class="s">US Federal Trade Commission.</span> Reported losses to scams on social media eight times higher than 2020, Apr 2026. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2026/04/reported-losses-scams-social-media-eight-times-higher-2020">ftc.gov</a></li>
+      <li><span class="s">US Federal Trade Commission.</span> $5 billion penalty on Facebook, Jul 2019. <a href="https://ftc.gov/news-events/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions">ftc.gov</a></li>
+      <li><span class="s">Pew Research Center.</span> Teens and Cyberbullying 2022, Dec 2022. <a href="https://www.pewresearch.org/internet/2022/12/15/teens-and-cyberbullying-2022/">pewresearch.org</a></li>
+      <li><span class="s">Penn Today.</span> Social media use increases depression and loneliness (Hunt et al.), Nov 2018. <a href="https://penntoday.upenn.edu/news/social-media-use-increases-depression-and-loneliness">penntoday.upenn.edu</a></li>
+      <li><span class="s">RTI International.</span> Effects of social media restriction: meta-analysis, 2025. <a href="https://www.rti.org/publication/the-effects-of-social-media-restriction-meta-analytic-evidence-fr">rti.org</a></li>
+      <li><span class="s">NPR.</span> A one-week social media detox and young adults' mental health (JAMA Network Open), Dec 2025. <a href="https://www.npr.org/2025/12/02/nx-s1-5627156/social-media-digital-detox-depression-anxiety">npr.org</a></li>
+      <li><span class="s">American Psychological Association.</span> Health advisory on social media use in adolescence, May 2023. <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use">apa.org</a></li>
+      <li><span class="s">UNICEF.</span> 10 ways to create healthy digital habits at home. <a href="https://www.unicef.org/turkiye/en/stories/10-ways-create-healthy-digital-habits-home">unicef.org</a></li>
+      <li><span class="s">CISA.</span> Turn on multifactor authentication. <a href="https://www.cisa.gov/secure-our-world/turn-mfa">cisa.gov</a></li>
+      <li><span class="s">University of Washington, Center for an Informed Public.</span> SIFT. <a href="https://depts.washington.edu/learncip/sift">washington.edu</a></li>
+      <li><span class="s">Meta.</span> Introducing Instagram Teen Accounts, Sep 2024. <a href="https://about.fb.com/news/2024/09/instagram-teen-accounts/">about.fb.com</a></li>
+      <li><span class="s">European Commission.</span> Guidelines on the protection of minors under the Digital Services Act, Jul 2025. <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors">ec.europa.eu</a></li>
+      <li><span class="s">eSafety Commissioner (Australia).</span> Social media minimum age: FAQs. <a href="https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions/faqs">esafety.gov.au</a></li>
+      <li><span class="s">eSafety Commissioner (Australia).</span> Platforms restrict access to 4.7 million under-16 accounts, Jan 2026. <a href="https://esafety.gov.au/newsroom/media-releases/platforms-restrict-access-to-47-million-under-16-accounts-across-australia">esafety.gov.au</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<nav class="controls" aria-label="Slide controls">
+  <span class="part" id="part"></span>
+  <button id="prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  <button id="full" aria-label="Full screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, i = -1;
+  var bar = document.querySelector('#progress span');
+  var who = document.getElementById('who'), part = document.getElementById('part');
+  var count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var colors = {pro:'#0B8A77', con:'#E2453C', mid:'#AEB8D0'};
+
+  function go(k){
+    k = Math.max(0, Math.min(n - 1, k));
+    if (k === i) return;
+    if (i >= 0) slides[i].classList.remove('on');
+    i = k;
+    var s = slides[i];
+    s.classList.add('on');
+    s.scrollTop = 0;
+    var w = s.getAttribute('data-who') || '';
+    who.innerHTML = w ? 'Presenting: <b>' + w + '</b>' : '';
+    part.textContent = s.getAttribute('data-part') || '';
+    count.textContent = (i + 1) + ' / ' + n;
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    bar.style.backgroundColor = colors[s.getAttribute('data-side')] || '#AEB8D0';
+    prev.disabled = i === 0;
+    next.disabled = i === n - 1;
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+
+  function fromHash(){
+    var h = parseInt((location.hash || '').replace('#', ''), 10);
+    return isNaN(h) ? 0 : h - 1;
+  }
+
+  prev.addEventListener('click', function(){ go(i - 1); });
+  next.addEventListener('click', function(){ go(i + 1); });
+  document.getElementById('full').addEventListener('click', function(){
+    var d = document, el = d.documentElement;
+    try {
+      var r;
+      if (d.fullscreenElement || d.webkitFullscreenElement) {
+        r = (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      } else if (el.requestFullscreen || el.webkitRequestFullscreen) {
+        r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      }
+      if (r && r.catch) r.catch(function(){});
+    } catch (e) {}
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    if (['ArrowRight','PageDown',' ','Enter'].indexOf(e.key) > -1) {
+      if ((e.key === 'Enter' || e.key === ' ') && t === 'BUTTON') return;
+      e.preventDefault(); go(i + 1);
+    } else if (['ArrowLeft','PageUp','Backspace'].indexOf(e.key) > -1) {
+      e.preventDefault(); go(i - 1);
+    } else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(n - 1); }
+    else if (e.key === 'f' || e.key === 'F') { document.getElementById('full').click(); }
+  });
+
+  var x0 = null, y0 = null;
+  var deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, {passive:true});
+  deck.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(dx < 0 ? i + 1 : i - 1);
+  }, {passive:true});
+
+  window.addEventListener('hashchange', function(){ go(fromHash()); });
+  go(fromHash());
+})();
+</script>
+</body>
+</html>
