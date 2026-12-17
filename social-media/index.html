@@ -106,6 +106,8 @@ h2{font-size:clamp(2rem,3.4vw + .4rem,3.6rem);margin-bottom:18px;text-wrap:balan
 .cover .uni{color:var(--mist);margin-bottom:22px;font-size:.95rem;display:flex;align-items:center;gap:16px}
 .crest{display:block;height:clamp(64px,10vh,100px);width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
 .thanks .crest{margin-bottom:18px}
+.cover .crest{height:clamp(54px,8vh,84px)}
+.cover .uni{margin-bottom:14px}
 .top .deck .mark{height:26px;width:auto;display:block}
 .cover .uni b{color:var(--paper)}
 .cover .twin{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
@@ -127,7 +129,8 @@ h2{font-size:clamp(2rem,3.4vw + .4rem,3.6rem);margin-bottom:18px;text-wrap:balan
 .parts li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;background:var(--card);border-radius:14px;padding:14px 20px;box-shadow:0 10px 26px -20px rgba(22,32,58,.5)}
 .parts .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--ink);color:var(--paper)}
 .parts .t{font-weight:700;font-size:1.08em}
-.parts .p{color:var(--muted);font-size:.9rem;text-align:right}
+.parts .p{color:var(--ink2);font-size:.9rem;font-weight:700;text-align:right;line-height:1.3}
+.parts .p small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
 .parts li.pro .num{background:var(--pro)}
 .parts li.con .num{background:var(--con)}
 
@@ -268,7 +271,8 @@ h2{font-size:clamp(2rem,3.4vw + .4rem,3.6rem);margin-bottom:18px;text-wrap:balan
   .controls .part{display:none}
   .controls{justify-content:space-between}
   .bar-row{grid-template-columns:7.5em 1fr 3.6em;font-size:.85rem}
-  .parts .p{display:none}
+  .parts li{grid-template-columns:auto 1fr}
+  .parts .p{grid-column:2;text-align:left;margin-top:-10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
@@ -344,11 +348,11 @@ h2{font-size:clamp(2rem,3.4vw + .4rem,3.6rem);margin-bottom:18px;text-wrap:balan
       <p class="lead">Five parts, one presenter each.</p>
     </div>
     <ol class="parts">
-      <li><span class="num">1</span><span class="t">Introduction: social media in numbers</span><span class="p">Yousif Yaqoob</span></li>
-      <li class="pro"><span class="num">2</span><span class="t">Advantages</span><span class="p">Shahzad Imad</span></li>
-      <li class="con"><span class="num">3</span><span class="t">Disadvantages: health and habits</span><span class="p">Haval Maqsood</span></li>
-      <li class="con"><span class="num">4</span><span class="t">Disadvantages: trust and safety</span><span class="p">Darbast Haji Abdullah</span></li>
-      <li><span class="num">5</span><span class="t">Finding the balance, and conclusion</span><span class="p">Mubin Nawzad</span></li>
+      <li><span class="num">1</span><span class="t">Introduction: social media in numbers</span><span class="p">Yousif Yaqoob<small>Slides 1 to 5 (5 slides)</small></span></li>
+      <li class="pro"><span class="num">2</span><span class="t">Advantages</span><span class="p">Shahzad Imad<small>Slides 6 to 8 (3 slides)</small></span></li>
+      <li class="con"><span class="num">3</span><span class="t">Disadvantages: health and habits</span><span class="p">Haval Maqsood<small>Slides 9 to 11 (3 slides)</small></span></li>
+      <li class="con"><span class="num">4</span><span class="t">Disadvantages: trust and safety</span><span class="p">Darbast Haji Abdullah<small>Slides 12 to 14 (3 slides)</small></span></li>
+      <li><span class="num">5</span><span class="t">Finding the balance, and conclusion</span><span class="p">Mubin Nawzad<small>Slides 15 to 20 (6 slides)</small></span></li>
     </ol>
   </div>
 </section>

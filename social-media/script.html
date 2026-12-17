@@ -44,6 +44,17 @@ main{max-width:860px;margin:0 auto;padding:24px clamp(16px,5vw,56px) 64px}
 .tip{display:flex;gap:12px;background:#E8ECF4;border-radius:12px;padding:12px 16px;font-size:.92rem;color:var(--ink2);margin-bottom:22px}
 .tip i{margin-top:4px;color:var(--muted)}
 
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;margin-bottom:8px}
+.plan h2{font-size:1.4rem;margin-bottom:10px}
+.plan table{width:100%;border-collapse:collapse;font-size:.92rem}
+.plan th{text-align:left;font-weight:700;color:var(--muted);font-size:.8rem;padding:6px 10px 8px 0;border-bottom:2px solid var(--ink)}
+.plan td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.plan .n{text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem}
+.plan th:nth-child(4){text-align:center}
+.plan tfoot td{border-bottom:0;border-top:2px solid var(--ink)}
+.plan tr.me td{background:#EEF6F4}
+.plan .note{color:var(--muted);font-size:.82rem;margin-top:8px}
+header .dl{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px;min-height:44px}
 .part{margin:34px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .part h2{font-size:1.5rem}
 .part span{color:var(--muted);font-size:.9rem}
@@ -77,20 +88,33 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
 
 @media (max-width:600px){
   body{font-size:17px}
+  .plan{padding:14px 12px 10px}
+  .plan table{font-size:.82rem}
+  .plan th:nth-child(2),.plan td:nth-child(2){display:none}
   .sl{padding:16px 16px 18px 20px}
   .sl .hd{flex-wrap:wrap}
   .sl .who{margin-left:46px;width:100%}
 }
+@page{size:A4;margin:14mm 14mm 16mm}
 @media print{
-  .bar,.tip,header .back,.sl .open{display:none}
-  header{background:none;color:var(--ink);padding:0 0 12px}
-  header p{color:var(--muted)}
-  body{background:#fff;font-size:12pt}
-  .sl{break-inside:avoid;box-shadow:none;border-left:5px solid var(--mist)}
-  .sl[data-side="pro"]{border-left-color:var(--pro)}
-  .sl[data-side="con"]{border-left-color:var(--con)}
-  .qa details{break-inside:avoid}
-  .qa details > *{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:15px}
+  body{background:#fff;font-size:11pt;line-height:1.55}
+  .bar,.tip,header .back,header .dl,.sl .open{display:none}
+  .sl.hide,.part.hide{display:block}
+  .part.hide{display:flex}
+  header{border-radius:12px;padding:18px 22px}
+  header .in,main,footer{max-width:none;padding-left:0;padding-right:0}
+  main{padding-top:14px;padding-bottom:0}
+  .plan{break-inside:avoid;box-shadow:none}
+  .plan tr.me td{background:none}
+  .part{break-inside:avoid;break-after:avoid;margin-top:22px}
+  .part ~ .part{break-before:page;margin-top:0}
+  .sl{break-inside:avoid;padding:12px 16px 14px;margin:8px 0}
+  .say{max-width:none}
+  .qa{break-before:page;margin-top:0}
+  .qa details{break-inside:avoid;padding:10px 14px}
+  footer{padding-bottom:0;margin-top:14px}
 }
 </style>
 </head>
@@ -100,7 +124,8 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
   <div class="in">
     <a class="back" href="./"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to the presentation</a>
     <div class="brand"><img src="assets/epu-logo.png" alt="Erbil Polytechnic University logo" width="51" height="70"><h1>Speaking script</h1></div>
-    <p>What each of us says on each slide of "Social media: advantages and disadvantages". Supervised by Dr. Nahla.</p>
+    <p>What each of us says on each slide of "Social media: advantages and disadvantages". Erbil Polytechnic University, first stage. Supervised by Dr. Nahla.</p>
+    <a class="dl" href="social-media-seminar-script.pdf" download><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download as PDF</a>
   </div>
 </header>
 
@@ -118,8 +143,24 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
 <main>
   <p class="tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Tap your name to see only your part. Times are estimates at a calm speaking speed. Look at the audience, not the screen: the slides already show the numbers, so you only need to explain them.</span></p>
 
+  <section class="plan" id="plan" aria-labelledby="plan-h">
+    <h2 id="plan-h">Who presents which slides</h2>
+    <table>
+      <thead><tr><th>Presenter</th><th>Part</th><th>Slides</th><th>Number of slides</th><th>Speaking time</th></tr></thead>
+      <tbody>
+        <tr data-who="Yousif Yaqoob"><td><b>Yousif Yaqoob</b></td><td>Introduction</td><td>1 to 5</td><td class="n">5</td><td class="t">about 3 min</td></tr>
+        <tr data-who="Shahzad Imad"><td><b>Shahzad Imad</b></td><td>Advantages</td><td>6 to 8</td><td class="n">3</td><td class="t">about 2.5 min</td></tr>
+        <tr data-who="Haval Maqsood"><td><b>Haval Maqsood</b></td><td>Disadvantages: health and habits</td><td>9 to 11</td><td class="n">3</td><td class="t">about 2.5 min</td></tr>
+        <tr data-who="Darbast Haji Abdullah"><td><b>Darbast Haji Abdullah</b></td><td>Disadvantages: trust and safety</td><td>12 to 14</td><td class="n">3</td><td class="t">about 2 min</td></tr>
+        <tr data-who="Mubin Nawzad"><td><b>Mubin Nawzad</b></td><td>Finding the balance and conclusion</td><td>15 to 20</td><td class="n">6</td><td class="t">about 4 min</td></tr>
+      </tbody>
+      <tfoot><tr><td><b>Total</b></td><td>5 presenters</td><td>1 to 20</td><td class="n">20</td><td class="t" id="t-total">about 14 min</td></tr></tfoot>
+    </table>
+    <p class="note">Slide 21 lists the sources and is not read aloud.</p>
+  </section>
+
   <!-- Part 1 -->
-  <div class="part" data-who="Yousif Yaqoob"><h2>Part 1: Introduction</h2><span>Yousif Yaqoob</span></div>
+  <div class="part" data-who="Yousif Yaqoob"><h2>Part 1: Introduction</h2><span>Yousif Yaqoob, slides 1 to 5 (5 slides)</span></div>
 
   <article class="sl" id="s1" data-who="Yousif Yaqoob" data-side="mid">
     <div class="hd"><span class="no">1</span><h3>Title</h3><a class="open" href="./#1">Open slide</a></div>
@@ -164,7 +205,7 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
   </article>
 
   <!-- Part 2 -->
-  <div class="part" data-who="Shahzad Imad"><h2>Part 2: Advantages</h2><span>Shahzad Imad</span></div>
+  <div class="part" data-who="Shahzad Imad"><h2>Part 2: Advantages</h2><span>Shahzad Imad, slides 6 to 8 (3 slides)</span></div>
 
   <article class="sl" id="s6" data-who="Shahzad Imad" data-side="pro">
     <div class="hd"><span class="no">6</span><h3>Staying connected</h3><a class="open" href="./#6">Open slide</a></div>
@@ -193,7 +234,7 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
   </article>
 
   <!-- Part 3 -->
-  <div class="part" data-who="Haval Maqsood"><h2>Part 3: Disadvantages, health and habits</h2><span>Haval Maqsood</span></div>
+  <div class="part" data-who="Haval Maqsood"><h2>Part 3: Disadvantages, health and habits</h2><span>Haval Maqsood, slides 9 to 11 (3 slides)</span></div>
 
   <article class="sl" id="s9" data-who="Haval Maqsood" data-side="con">
     <div class="hd"><span class="no">9</span><h3>Mental health</h3><a class="open" href="./#9">Open slide</a></div>
@@ -223,7 +264,7 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
   </article>
 
   <!-- Part 4 -->
-  <div class="part" data-who="Darbast Haji Abdullah"><h2>Part 4: Disadvantages, trust and safety</h2><span>Darbast Haji Abdullah</span></div>
+  <div class="part" data-who="Darbast Haji Abdullah"><h2>Part 4: Disadvantages, trust and safety</h2><span>Darbast Haji Abdullah, slides 12 to 14 (3 slides)</span></div>
 
   <article class="sl" id="s12" data-who="Darbast Haji Abdullah" data-side="con">
     <div class="hd"><span class="no">12</span><h3>Fake news spreads fast</h3><a class="open" href="./#12">Open slide</a></div>
@@ -251,7 +292,7 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
   </article>
 
   <!-- Part 5 -->
-  <div class="part" data-who="Mubin Nawzad"><h2>Part 5: Finding the balance, and conclusion</h2><span>Mubin Nawzad</span></div>
+  <div class="part" data-who="Mubin Nawzad"><h2>Part 5: Finding the balance, and conclusion</h2><span>Mubin Nawzad, slides 15 to 20 (6 slides)</span></div>
 
   <article class="sl" id="s15" data-who="Mubin Nawzad" data-side="mid">
     <div class="hd"><span class="no">15</span><h3>The same feature has two sides</h3><a class="open" href="./#15">Open slide</a></div>
@@ -333,11 +374,16 @@ footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:v
     const f = ch.dataset.f;
     ch.querySelector('small').textContent = mins(f === 'all' ? all : (total[f] || 0));
   });
+  const rows = [...document.querySelectorAll('.plan tbody tr')];
+  rows.forEach(r => { r.querySelector('.t').textContent = mins(total[r.dataset.who] || 0); });
+  document.getElementById('t-total').textContent = mins(all);
+  addEventListener('beforeprint', () => document.querySelectorAll('.qa details').forEach(d => d.open = true));
   const keys = {yousif:'Yousif Yaqoob', shahzad:'Shahzad Imad', haval:'Haval Maqsood', darbast:'Darbast Haji Abdullah', mubin:'Mubin Nawzad'};
   const show = f => {
     chips.forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.f === f)));
     cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.who !== f));
     parts.forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.who !== f));
+    rows.forEach(r => r.classList.toggle('me', r.dataset.who === f));
   };
   chips.forEach(ch => ch.addEventListener('click', () => {
     show(ch.dataset.f);
