@@ -172,7 +172,7 @@ dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border
 dialog::backdrop{background:#000000c0}
 .gal{position:relative;direction:ltr;aspect-ratio:4/3;background:radial-gradient(circle at 50% 55%,#e3161f33,transparent 62%),#0b0b0e}
 .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center}.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.slide .ph{height:46%;width:auto;aspect-ratio:1}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;place-items:center}.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.slide video{background:#000}.tag.vid{background:#000c}.slide .ph{height:46%;width:auto;aspect-ratio:1}
 .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;font-size:22px;cursor:pointer}.gprev{left:10px}.gnext{right:10px}
 .gcount{position:absolute;bottom:10px;right:12px;background:#000b;padding:2px 10px;border-radius:8px;font-size:14px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}.dh h2{font:700 24px/1.3 var(--bd)}
@@ -210,7 +210,7 @@ const GAME_SECTIONS = ["Call of Duty", "Resident Evil", "God of War", "Red Dead 
 /* ===== PRODUCTS: to add a product, copy one block, paste it under the last one and change it.
    price = the price now. oldPrice = the price before a discount (leave it out if there is no discount).
    left = how many pieces are left (leave it out to hide it). inStock: false = sold out.
-   photo = the picture's file name inside the "photos" folder.
+   photo = the picture's file name inside the "photos" folder. Several pictures or an .mp4 video: write them one after another with a space.
    name_ku / name_ar and desc_ku / desc_ar = the Kurdish and Arabic text.
    game = the game's name, e.g. "Resident Evil", "Silent Hill", "God of War". The shop makes a section for each game by itself.
    options = choices with their own price (and their own left, if you want), e.g. [ { name: "Axe only", name_ku: "...", name_ar: "...", price: 25000 }, { name: "With stand", ..., price: 30000 } ].
@@ -314,6 +314,10 @@ const PRODUCTS = [
     price: 25000, left: 3, game: "Resident Evil", photo: "resident-evil-leon-chibi-2337.jpg resident-evil-leon-chibi-2337-poster.jpg",
     desc: "Leon S. Kennedy pop figure, 13 cm tall. Branded, with high quality and fine detail. Product number 2337.", desc_ku: "پۆپ فیگەری لیۆن کەنەدی، بەرزی ١٣ سم. براند، کوالێتی و دیتەیڵی بەرز. ژمارەی بەرهەم ٢٣٣٧.", desc_ar: "مجسم بوب ليون كينيدي بطول 13 سم. ماركة بجودة وتفاصيل عالية. رقم المنتج 2337.",
     inStock: true },
+  { name: "Resident Evil Virus Sample Vials with Stand (Light-Up)", name_ku: "شووشەی سامپڵی هەموو ڤایرۆسەکانی رێزیدنت ئیڤڵ لەگەڵ ستاند", name_ar: "عينات فيروسات ريزدنت إيفل مع الحامل (بإضاءة)",
+    price: 79000, left: 1, game: "Resident Evil", photo: "resident-evil-virus-vials.jpg resident-evil-virus-vials.mp4 resident-evil-virus-vials-hand.jpg resident-evil-virus-vials-dark.jpg",
+    desc: "Sample vials of all the viruses from Resident Evil, with the game's stand. High quality with outstanding detail. Each vial has a light inside that you switch on and off as you like.", desc_ku: "شووشەی سامپڵی هەموو ڤایرۆسەکانی یاری رێزیدنت ئیڤڵ لەگەڵ ستاندی یارییەکە. کوالێتی و دیتەیڵی ناوازە. گڵۆپی ناو شووشەکان بە ئارەزووی خۆت دادەگیرسێنیت و دەیکوژێنیتەوە.", desc_ar: "عينات جميع فيروسات لعبة ريزدنت إيفل مع حامل اللعبة. جودة عالية وتفاصيل مميزة. يمكنك تشغيل الإضاءة داخل الزجاجات وإطفاؤها كما تشاء.",
+    inStock: true },
 ];
 /* ================================================================ */
 {
@@ -338,7 +342,7 @@ en:{code:'en',dir:'ltr',num:'en-US',cur:'IQD',titleTail:'Game statues, figures, 
   count:n=>`${n} product${n===1?'':'s'} in the shop`,emptyH:'New products are on the way',emptyP:'Message us on WhatsApp to ask what we have in the shop right now.',
   noMatch:'Nothing matches your search',noCat:c=>`Nothing in ${c} right now`,askP:'Message us on WhatsApp and ask. We may have it in the shop.',
   loadErr:'The products could not load right now',loadErrP:'Message us on WhatsApp to see what we have.',
-  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',otherGames:'Other games',soon:c=>`New ${c} products are on the way`,
+  soldOut:'Sold out',soldOutNow:'Sold out right now',inStock:'In stock',left:n=>`Only ${n} left`,off:n=>`-${n}%`,ask:'Ask for price',askWa:'Ask on WhatsApp',video:'Video',otherGames:'Other games',soon:c=>`New ${c} products are on the way`,
   contactH:'Contact the shop',contactP:"Ask about a statue or a light box, check if it's in stock or place your order. Send us a message and we'll answer you on WhatsApp.",
   msgWa:'Message us on WhatsApp',waLbl:'WhatsApp',chatWa:'Chat with us on WhatsApp',hoursLbl:'Opening hours',addrLbl:'Address',slogan:'Play more. Live better.',
   see:n=>`See ${n}`,close:'Close',prev:'Previous photo',next:'Next photo',
@@ -352,7 +356,7 @@ ku:{code:'ckb',dir:'rtl',num:'ar-IQ',cur:'دینار',titleTail:'پەیکەر، 
   count:n=>`${n} بەرهەم لە فرۆشگادا`,emptyH:'بەرهەمی نوێ بەڕێوەیە',emptyP:'لە واتسئاپ نامەمان بۆ بنێرە و بپرسە ئێستا چیمان هەیە.',
   noMatch:'هیچ شتێک لەگەڵ گەڕانەکەت ناگونجێت',noCat:c=>`ئێستا هیچ لە ${c} نییە`,askP:'لە واتسئاپ لێمان بپرسە، لەوانەیە لە فرۆشگا هەمانبێت.',
   loadErr:'ئێستا بەرهەمەکان بار نەبوون',loadErrP:'لە واتسئاپ نامەمان بۆ بنێرە بۆ ئەوەی بزانیت چیمان هەیە.',
-  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',otherGames:'یارییەکان بە گشتی',soon:c=>`بەرهەمی نوێی ${c} بەڕێوەیە`,
+  soldOut:'نەماوە',soldOutNow:'ئێستا نەماوە',inStock:'بەردەستە',left:n=>`تەنها ${n} دانە ماوە`,off:n=>`داشکان ${n}٪`,ask:'نرخ بپرسە',askWa:'لە واتسئاپ بپرسە',video:'ڤیدیۆ',otherGames:'یارییەکان بە گشتی',soon:c=>`بەرهەمی نوێی ${c} بەڕێوەیە`,
   contactH:'پەیوەندی بە فرۆشگاوە بکە',contactP:'پرسیار دەربارەی پەیکەر یان لایت بۆکس بکە، بزانە بەردەستە یان نا، یان داواکارییەکەت بنێرە. نامەمان بۆ بنێرە و لە واتسئاپ وەڵامت دەدەینەوە.',
   msgWa:'نامە لە واتسئاپ بنێرە',waLbl:'واتسئاپ',chatWa:'لە واتسئاپ قسەمان لەگەڵ بکە',hoursLbl:'کاتی کارکردن',addrLbl:'ناونیشان',slogan:'زیاتر یاری بکە. باشتر بژی.',
   see:n=>`بینینی ${n}`,close:'داخستن',prev:'وێنەی پێشوو',next:'وێنەی دواتر',
@@ -366,7 +370,7 @@ ar:{code:'ar',dir:'rtl',num:'ar-IQ',cur:'د.ع',titleTail:'تماثيل ومجس
   count:n=>`عدد المنتجات في المتجر: ${n}`,emptyH:'منتجات جديدة قادمة قريباً',emptyP:'راسلنا على واتساب لتعرف ما المتوفر حالياً.',
   noMatch:'لا توجد نتائج لبحثك',noCat:c=>`لا يوجد شيء في ${c} حالياً`,askP:'اسألنا على واتساب، قد يكون متوفراً في المتجر.',
   loadErr:'تعذّر تحميل المنتجات الآن',loadErrP:'راسلنا على واتساب لتعرف ما لدينا.',
-  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',otherGames:'ألعاب أخرى',soon:c=>`منتجات ${c} الجديدة قادمة قريباً`,
+  soldOut:'نفدت الكمية',soldOutNow:'نفدت الكمية حالياً',inStock:'متوفر',left:n=>`بقي ${n} فقط`,off:n=>`خصم ${n}٪`,ask:'اسأل عن السعر',askWa:'اسأل عبر واتساب',video:'فيديو',otherGames:'ألعاب أخرى',soon:c=>`منتجات ${c} الجديدة قادمة قريباً`,
   contactH:'تواصل مع المتجر',contactP:'اسأل عن تمثال أو صندوق إضاءة، تأكد من توفره أو اطلب الآن. أرسل لنا رسالة وسنرد عليك عبر واتساب.',
   msgWa:'راسلنا على واتساب',waLbl:'واتساب',chatWa:'تحدث معنا على واتساب',hoursLbl:'أوقات العمل',addrLbl:'العنوان',slogan:'العب أكثر. عش أفضل.',
   see:n=>`عرض ${n}`,close:'إغلاق',prev:'الصورة السابقة',next:'الصورة التالية',
@@ -394,10 +398,11 @@ function photoURL(u){
   const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/)||u.match(/docs\.google\.com\/uc\?(?:export=\w+&)?id=([\w-]{20,})/);
   if(m)return`https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`;
   if(/^https:\/\/[^\s"'<>]+$/.test(u))return u;
-  if(/^[\w .-]+\.(jpe?g|png|webp|gif)$/i.test(u))return'photos/'+encodeURIComponent(u);
+  if(/^[\w .-]+\.(jpe?g|png|webp|gif|mp4|webm)$/i.test(u))return'photos/'+encodeURIComponent(u);
   return'';
 }
-const pic=p=>p.photos[0]?`<img src="${esc(p.photos[0])}" alt="${esc(nameOf(p))}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p));
+const isVid=u=>/\.(mp4|webm)$/i.test(u);
+const pic=p=>{const f=p.photos.find(u=>!isVid(u));return f?`<img src="${esc(f)}" alt="${esc(nameOf(p))}" loading="lazy" referrerpolicy="no-referrer">`:ico(kind(p))};
 const optName=o=>o.names[lang]||o.names.en;
 const priceHTML=p=>(p.price>0?`<span>${esc(money(p.price))}</span>${pct(p)?`<s>${esc(money(p.oldPrice))}</s>`:''}`:`<span>${esc(L().ask)}</span>`)+(p.opts.length>1?p.opts.map((o,k)=>{const l=o.left===0?L().soldOut:o.left>0?L().left(fmt(o.left)):'';return`<small>${esc(optName(o))}${k?': '+esc(money(o.price)):''}${l?` · <em>${esc(l)}</em>`:''}</small>`}).join(''):'');
 
@@ -435,13 +440,13 @@ function render(){
   const list=products.filter(p=>(cat==='All'||secOf(p)===cat)&&(!s||low(p.hay+' '+catName(p.category)).includes(s))).sort((a,b)=>(isOut(a)-isOut(b))||by(a,b));
   if(!list.length){g.innerHTML=`<div class="empty">${s?'':ico('game')}<h3>${esc(s?t.noMatch:t.soon(cat==='All'?'':secName(cat)))}</h3><p>${esc(t.askP)}</p></div>`;return}
   g.innerHTML=list.map(p=>{const out=isOut(p),d=pct(p),nm=nameOf(p);return `<article class="card${out?' out':''}">
-    <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
+    <button class="pic" type="button" data-open="${p.row}" aria-label="${esc(t.see(nm))}">${pic(p)}<span class="tags">${p.photos.some(isVid)?`<span class="tag vid">▶ ${esc(t.video)}</span>`:''}${out?`<span class="tag">${esc(t.soldOut)}</span>`:`${d?`<span class="tag sale">${esc(t.off(fmt(d)))}</span>`:''}${p.left>0?`<span class="tag few">${esc(t.left(fmt(p.left)))}</span>`:''}`}</span></button>
     <div class="info">${p.category?`<span class="cat">${esc(catName(p.category))}</span>`:''}<h3>${esc(nm)}</h3><p class="price">${priceHTML(p)}</p></div></article>`}).join('');
 }
 
 function openView(row){
   const p=products.find(x=>x.row===row);if(!p)return;cur=p;const t=L(),nm=nameOf(p),out=isOut(p);
-  const tr=$('#track');tr.innerHTML=(p.photos.length?p.photos.map(u=>`<div class="slide"><img src="${esc(u)}" alt="${esc(nm)}" referrerpolicy="no-referrer"></div>`):[`<div class="slide">${ico(kind(p))}</div>`]).join('');
+  const tr=$('#track');tr.innerHTML=(p.photos.length?p.photos.map(u=>isVid(u)?`<div class="slide"><video src="${esc(u)}" muted autoplay loop playsinline controls preload="metadata"></video></div>`:`<div class="slide"><img src="${esc(u)}" alt="${esc(nm)}" referrerpolicy="no-referrer"></div>`):[`<div class="slide">${ico(kind(p))}</div>`]).join('');
   tr.scrollLeft=0;const many=p.photos.length>1;$('#gPrev').hidden=$('#gNext').hidden=$('#gCount').hidden=!many;count();
   $('#dCat').textContent=catName(p.category);$('#dName').textContent=nm;$('#dPrice').innerHTML=priceHTML(p);
   $('#dStock').textContent=out?t.soldOutNow:p.left>0?t.left(fmt(p.left)):t.inStock;$('#dStock').className='stock'+(out?' no':p.left>0?' few':'');
@@ -498,7 +503,7 @@ document.addEventListener('click',e=>{
   if(t.id==='dlg')t.close();
 });
 $('#dClose').addEventListener('click',()=>$('#dlg').close());
-$('#dlg').addEventListener('close',()=>{cur=null});
+$('#dlg').addEventListener('close',()=>{cur=null;$$('#track video').forEach(v=>v.pause())});
 $('#gPrev').addEventListener('click',()=>go(-1));$('#gNext').addEventListener('click',()=>go(1));
 $('#track').addEventListener('scroll',count,{passive:true});
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
