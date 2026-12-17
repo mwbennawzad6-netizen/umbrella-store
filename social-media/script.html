@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking script: Social Media seminar</title>
+<meta name="description" content="What each presenter says on each slide of the social media advantages and disadvantages seminar.">
+<meta name="theme-color" content="#16203A">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/icons/css/all.min.css">
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2-variations'),url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+:root{--ink:#16203A;--ink2:#243050;--paper:#F3F5F9;--card:#fff;--pro:#0B8A77;--con:#E2453C;--muted:#5A6380;--line:#DCE1EB;--mist:#AEB8D0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 'Atkinson Hyperlegible','Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #6FA8FF;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--ink);color:var(--paper);padding:28px clamp(16px,5vw,56px) 24px}
+header .in{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(2rem,5vw,3.2rem)}
+header .brand{display:flex;align-items:center;gap:16px}
+header .brand img{height:clamp(54px,9vw,70px);width:auto;display:block}
+header p{color:#C9D2E6;margin-top:8px;max-width:60ch}
+header .back{display:inline-flex;align-items:center;gap:8px;color:var(--mist);text-decoration:none;font-size:.9rem;margin-bottom:18px}
+header .back:hover{color:var(--paper)}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(243,245,249,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:860px;margin:0 auto;padding:12px clamp(16px,5vw,56px) 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar .in::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.chip small{font-weight:400;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] small{color:var(--mist)}
+
+main{max-width:860px;margin:0 auto;padding:24px clamp(16px,5vw,56px) 64px}
+.tip{display:flex;gap:12px;background:#E8ECF4;border-radius:12px;padding:12px 16px;font-size:.92rem;color:var(--ink2);margin-bottom:22px}
+.tip i{margin-top:4px;color:var(--muted)}
+
+.part{margin:34px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.part h2{font-size:1.5rem}
+.part span{color:var(--muted);font-size:.9rem}
+
+.sl{background:var(--card);border-radius:16px;padding:18px 22px 20px;margin:12px 0;border:1px solid var(--line);box-shadow:inset 6px 0 0 var(--mist)}
+.sl[data-side="pro"]{box-shadow:inset 6px 0 0 var(--pro)}
+.sl[data-side="con"]{box-shadow:inset 6px 0 0 var(--con)}
+.sl .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sl .no{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.9rem}
+.sl[data-side="pro"] .no{background:var(--pro)}
+.sl[data-side="con"] .no{background:var(--con)}
+.sl h3{font-size:1.15rem;letter-spacing:-.01em}
+.sl .who{margin-left:auto;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.sl .open{color:var(--muted);text-decoration:none;font-size:.82rem;white-space:nowrap}
+.sl .open:hover{color:var(--ink)}
+.sl p + p{margin-top:10px}
+.say{max-width:68ch}
+.say b{font-weight:700}
+.hand{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);color:var(--ink2);font-style:normal}
+.hand i{color:var(--muted)}
+.sl.hide,.part.hide{display:none}
+
+.qa{margin-top:40px}
+.qa h2{font-size:1.5rem;margin-bottom:6px}
+.qa > p{color:var(--muted);margin-bottom:12px}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+.qa summary{font-weight:700;cursor:pointer}
+.qa details p{margin-top:8px;color:var(--ink2)}
+
+footer{max-width:860px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 48px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:600px){
+  body{font-size:17px}
+  .sl{padding:16px 16px 18px 20px}
+  .sl .hd{flex-wrap:wrap}
+  .sl .who{margin-left:46px;width:100%}
+}
+@media print{
+  .bar,.tip,header .back,.sl .open{display:none}
+  header{background:none;color:var(--ink);padding:0 0 12px}
+  header p{color:var(--muted)}
+  body{background:#fff;font-size:12pt}
+  .sl{break-inside:avoid;box-shadow:none;border-left:5px solid var(--mist)}
+  .sl[data-side="pro"]{border-left-color:var(--pro)}
+  .sl[data-side="con"]{border-left-color:var(--con)}
+  .qa details{break-inside:avoid}
+  .qa details > *{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="back" href="./"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to the presentation</a>
+    <div class="brand"><img src="assets/epu-logo.png" alt="Erbil Polytechnic University logo" width="51" height="70"><h1>Speaking script</h1></div>
+    <p>What each of us says on each slide of "Social media: advantages and disadvantages". Supervised by Dr. Nahla.</p>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Show one presenter's part">
+  <div class="in" id="chips">
+    <button class="chip" data-f="all" aria-pressed="true">Everyone <small id="t-all"></small></button>
+    <button class="chip" data-f="Yousif Yaqoob" aria-pressed="false">Yousif <small></small></button>
+    <button class="chip" data-f="Shahzad Imad" aria-pressed="false">Shahzad <small></small></button>
+    <button class="chip" data-f="Haval Maqsood" aria-pressed="false">Haval <small></small></button>
+    <button class="chip" data-f="Darbast Haji Abdullah" aria-pressed="false">Darbast <small></small></button>
+    <button class="chip" data-f="Mubin Nawzad" aria-pressed="false">Mubin <small></small></button>
+  </div>
+</nav>
+
+<main>
+  <p class="tip"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Tap your name to see only your part. Times are estimates at a calm speaking speed. Look at the audience, not the screen: the slides already show the numbers, so you only need to explain them.</span></p>
+
+  <!-- Part 1 -->
+  <div class="part" data-who="Yousif Yaqoob"><h2>Part 1: Introduction</h2><span>Yousif Yaqoob</span></div>
+
+  <article class="sl" id="s1" data-who="Yousif Yaqoob" data-side="mid">
+    <div class="hd"><span class="no">1</span><h3>Title</h3><a class="open" href="./#1">Open slide</a></div>
+    <div class="say">
+      <p>Good morning, Dr. Nahla, and good morning, everyone. We are Yousif Yaqoob, Shahzad Imad, Haval Maqsood, Darbast Haji Abdullah and Mubin Nawzad, first stage students at Erbil Polytechnic University.</p>
+      <p>Today our seminar is about social media: its advantages and its disadvantages. Look at these four notifications. Two of them are good: photos from the family and a free lesson. Two of them are bad: a fake prize and too much screen time. All four come from the same phone. That is our main idea today: social media is two sides of the same screen.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s2" data-who="Yousif Yaqoob" data-side="mid">
+    <div class="hd"><span class="no">2</span><h3>What we will cover</h3><a class="open" href="./#2">Open slide</a></div>
+    <div class="say">
+      <p>Our seminar has five parts. First, I will introduce social media and show you some numbers. Then Shahzad will talk about the advantages. Haval and Darbast will talk about the disadvantages: Haval about health and habits, and Darbast about trust and safety. Finally, Mubin will show how to find the balance and give our conclusion.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s3" data-who="Yousif Yaqoob" data-side="mid">
+    <div class="hd"><span class="no">3</span><h3>What is social media?</h3><a class="open" href="./#3">Open slide</a></div>
+    <div class="say">
+      <p>So, what is social media? It is websites and apps where people create and share content, react to it, and connect with each other.</p>
+      <p>There are different types: social networks like Facebook, Instagram and Snapchat; video apps like YouTube and TikTok; messaging apps like WhatsApp and Telegram; and professional networks like LinkedIn.</p>
+      <p>These apps are huge. Every day, <b>3.64 billion people</b> use at least one of Meta's apps: Facebook, Instagram, WhatsApp or Messenger. And Instagram alone has <b>3 billion users</b> every month.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s4" data-who="Yousif Yaqoob" data-side="mid">
+    <div class="hd"><span class="no">4</span><h3>Social media in numbers</h3><a class="open" href="./#4">Open slide</a></div>
+    <div class="say">
+      <p>Now some numbers. According to DataReportal, in October 2026 there were <b>5.81 billion</b> social media user identities. That is about 7 in 10 people on Earth.</p>
+      <p>The average person spends about <b>2 hours and 45 minutes a day</b> on social media and online video, and uses almost 7 different platforms every month.</p>
+      <p>Why do people use it? The top reason is keeping in touch with friends and family, at 49 percent. Next comes filling spare time, at 39 percent, and reading news, at 30 percent. Remember the second one, filling spare time. We will come back to it.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s5" data-who="Yousif Yaqoob" data-side="mid">
+    <div class="hd"><span class="no">5</span><h3>Closer to home, and among the young</h3><a class="open" href="./#5">Open slide</a></div>
+    <div class="say">
+      <p>What about Iraq? <b>87.3 percent</b> of people in Iraq use the internet. That is higher than the world average of 73.9 percent. YouTube ads can reach 55 percent of Iraq's population, Instagram about 45 percent, and Facebook and Snapchat about 40 percent each.</p>
+      <p>Young people use it even more. In the United States, <b>40 percent of teenagers</b> say they are online almost constantly. Ten years ago, it was only 24 percent.</p>
+      <p class="hand"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>Now Shahzad will tell you about the advantages of social media.</span></p>
+    </div>
+  </article>
+
+  <!-- Part 2 -->
+  <div class="part" data-who="Shahzad Imad"><h2>Part 2: Advantages</h2><span>Shahzad Imad</span></div>
+
+  <article class="sl" id="s6" data-who="Shahzad Imad" data-side="pro">
+    <div class="hd"><span class="no">6</span><h3>Staying connected</h3><a class="open" href="./#6">Open slide</a></div>
+    <div class="say">
+      <p>Thank you, Yousif. The first advantage is staying connected. With social media, our family and friends are one message away, even when they live in another country. People can also find communities with the same interests or the same problems, and get support in hard times.</p>
+      <p>A Pew Research study from 2025 found that <b>74 percent</b> of American teenagers feel more connected to their friends' lives because of social media, and 52 percent say it gives them people who support them in tough times. In a study of Facebook cancer support groups, <b>40 percent</b> of members said they had no other place to get support.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s7" data-who="Shahzad Imad" data-side="pro">
+    <div class="hd"><span class="no">7</span><h3>Learning, business and jobs</h3><a class="open" href="./#7">Open slide</a></div>
+    <div class="say">
+      <p>The second advantage is learning, business and jobs. Today we can find free lessons on almost any subject, like accounting, statistics or languages. In a study done for YouTube, <b>74 percent</b> of European teenagers said they used YouTube to learn something for school.</p>
+      <p>Social media also helps people earn money. Small shops can sell on Instagram and WhatsApp without paying rent for a shop. Meta says more than <b>500 million</b> small businesses use its apps. There are new jobs too, like content creators, marketers and designers. Goldman Sachs valued the creator economy at <b>250 billion dollars</b> in 2023 and expects about 480 billion by 2027.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s8" data-who="Shahzad Imad" data-side="pro">
+    <div class="hd"><span class="no">8</span><h3>News, help and a voice</h3><a class="open" href="./#8">Open slide</a></div>
+    <div class="say">
+      <p>The third advantage is news, help and a voice. News now reaches people within minutes. In the United States in 2025, for the first time, more people got their news from social media and video sites than from TV: <b>54 percent compared with 50 percent</b>.</p>
+      <p>In emergencies, speed matters. After the 2023 earthquake in Türkiye, the disaster agency AFAD posted its first update only <b>37 minutes</b> after the quake.</p>
+      <p>Social media also gives people a voice. In 2014, the Ice Bucket Challenge spread around the world. 17 million people took part, and it raised <b>115 million dollars</b> for research on a disease called ALS.</p>
+      <p class="hand"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>Now Haval will show you the other side.</span></p>
+    </div>
+  </article>
+
+  <!-- Part 3 -->
+  <div class="part" data-who="Haval Maqsood"><h2>Part 3: Disadvantages, health and habits</h2><span>Haval Maqsood</span></div>
+
+  <article class="sl" id="s9" data-who="Haval Maqsood" data-side="con">
+    <div class="hd"><span class="no">9</span><h3>Mental health</h3><a class="open" href="./#9">Open slide</a></div>
+    <div class="say">
+      <p>Thank you, Shahzad. Now let's look at the disadvantages, starting with mental health. Research links heavy use of social media to symptoms of depression and anxiety.</p>
+      <p>The World Health Organization found that problematic social media use among teenagers in Europe rose from <b>7 percent in 2018 to 11 percent in 2022</b>. Problematic use means losing control, feeling bad when you are offline, and neglecting other things in your life. Girls are affected more than boys: 13 percent compared with 9 percent.</p>
+      <p>The US Surgeon General says young people who use social media <b>more than 3 hours a day</b> have double the risk of depression and anxiety symptoms. But we must be careful: this is a link, not proof. Scientists have not proven that social media is the cause.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s10" data-who="Haval Maqsood" data-side="con">
+    <div class="hd"><span class="no">10</span><h3>Addiction, sleep and focus</h3><a class="open" href="./#10">Open slide</a></div>
+    <div class="say">
+      <p>The second problem is addiction, sleep and focus. Apps are built with endless feeds and autoplay, so it is hard to stop. Many people scroll late at night, and that cuts into their sleep.</p>
+      <p>A Canadian study of more than 12,000 students found that students with problematic use had <b>2.43 times</b> the odds of not getting enough sleep. Screens also distract us in class: in the international PISA study, <b>65 percent</b> of 15-year-olds said their own devices distracted them in maths lessons.</p>
+      <p>And remember the 2 hours and 45 minutes a day? That adds up to about <b>42 full days every year</b>.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s11" data-who="Haval Maqsood" data-side="con">
+    <div class="hd"><span class="no">11</span><h3>Comparison and loneliness</h3><a class="open" href="./#11">Open slide</a></div>
+    <div class="say">
+      <p>The third problem is comparison and loneliness. On social media, people show only the best moments of their lives. When we compare ourselves with these perfect pictures, we can feel bad. <b>46 percent</b> of American teenagers say social media makes them feel worse about their bodies.</p>
+      <p>Time online can also replace time together. About twenty years ago, Americans spent about <b>60 minutes a day</b> with friends in person. By 2020, it was only <b>20 minutes</b>. People who use social media 2 hours or more a day were twice as likely to feel isolated.</p>
+      <p class="hand"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>Now Darbast will continue with more disadvantages.</span></p>
+    </div>
+  </article>
+
+  <!-- Part 4 -->
+  <div class="part" data-who="Darbast Haji Abdullah"><h2>Part 4: Disadvantages, trust and safety</h2><span>Darbast Haji Abdullah</span></div>
+
+  <article class="sl" id="s12" data-who="Darbast Haji Abdullah" data-side="con">
+    <div class="hd"><span class="no">12</span><h3>Fake news spreads fast</h3><a class="open" href="./#12">Open slide</a></div>
+    <div class="say">
+      <p>Thank you, Haval. The fourth problem is fake news. On social media, anyone can post anything, and no editor checks it first.</p>
+      <p>A famous study by MIT, published in the journal Science in 2018, found that false news was <b>70 percent</b> more likely to be shared than true news on Twitter. Surprising false stories spread faster, and most of them were spread by real people, not by bots. Today, <b>58 percent</b> of people around the world worry about telling what is real and what is fake online.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s13" data-who="Darbast Haji Abdullah" data-side="con">
+    <div class="hd"><span class="no">13</span><h3>Privacy and scams</h3><a class="open" href="./#13">Open slide</a></div>
+    <div class="say">
+      <p>The fifth problem is privacy and scams. Apps collect a lot of data about what we like, what we watch and what we do. In 2019, Facebook was fined a record <b>5 billion dollars</b> in the United States over privacy.</p>
+      <p>Scams are another big danger: fake shops, fake prizes and fake investment offers. In 2025, Americans lost <b>2.1 billion dollars</b> to scams that started on social media. That is 8 times more than in 2020. And young people are not safe either: <b>40 percent</b> of people aged 18 to 29 who lost money to a scam said it began on social media.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s14" data-who="Darbast Haji Abdullah" data-side="con">
+    <div class="hd"><span class="no">14</span><h3>Cyberbullying</h3><a class="open" href="./#14">Open slide</a></div>
+    <div class="say">
+      <p>The last problem is cyberbullying: insults, false rumours and threats online. Unlike bullying at school, it can follow you home, at any time of the day.</p>
+      <p>A Pew Research survey found that <b>46 percent</b> of American teenagers have experienced cyberbullying. 32 percent were called offensive names, and 22 percent had false rumours spread about them. Teens who are online almost constantly face more of it: 53 percent compared with 40 percent.</p>
+      <p class="hand"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>Now Mubin will show you how we can find the balance.</span></p>
+    </div>
+  </article>
+
+  <!-- Part 5 -->
+  <div class="part" data-who="Mubin Nawzad"><h2>Part 5: Finding the balance, and conclusion</h2><span>Mubin Nawzad</span></div>
+
+  <article class="sl" id="s15" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">15</span><h3>The same feature has two sides</h3><a class="open" href="./#15">Open slide</a></div>
+    <div class="say">
+      <p>Thank you, Darbast. As you saw, the same feature has two sides. Staying in touch brings family closer, but it can mean less time together in person. Endless content gives us free lessons, but it also steals our sleep. Huge reach helps small shops, but it helps scammers too. Speed spreads warnings, but false news spreads even faster. And a public voice can raise millions for charity, but it can also be used for bullying.</p>
+      <p>So the real question is not "Is social media good or bad?" The real question is "How do we use it?"</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s16" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">16</span><h3>Does using less help?</h3><a class="open" href="./#16">Open slide</a></div>
+    <div class="say">
+      <p>Does using less help? Yes, a little, and you don't have to quit. In a University of Pennsylvania experiment in 2018, students limited social media to about <b>30 minutes a day</b> for three weeks, and they felt less lonely and less depressed.</p>
+      <p>In another study from 2025, young adults cut their use from about 2 hours to 30 minutes a day for one week, and their depression symptoms fell by <b>24 percent</b>. A review of 32 studies found that the benefit is real but small. So how we use it matters as much as how long.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s17" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">17</span><h3>Six habits that help</h3><a class="open" href="./#17">Open slide</a></div>
+    <div class="say">
+      <p>Here are six habits that help, recommended by health and safety organisations.</p>
+      <p>One: set a daily limit, and leave time for sleep, study and people. Two: no phone in bed. Try to sleep 8 hours. Three: clean up your feed, and unfollow accounts that make you compare yourself. Four: check before you share, with the SIFT method: stop, investigate the source, find better coverage, and trace the story back to the original. Five: lock your accounts with two-factor authentication. And six: speak up. Report bullying, and talk to someone you trust.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s18" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">18</span><h3>Platforms and governments are changing the rules</h3><a class="open" href="./#18">Open slide</a></div>
+    <div class="say">
+      <p>Platforms and governments are also changing the rules. In September 2024, Instagram started Teen Accounts. They are private by default, remind teens after 60 minutes a day, and have a sleep mode at night. Since June 2025 they are available worldwide, including in Iraq.</p>
+      <p>In July 2025, the European Union published guidelines: minors' accounts should be private, and autoplay and push notifications should be off by default. And on <b>10 December 2025</b>, Australia stopped children under 16 from having accounts on ten platforms. About 4.7 million accounts were restricted in the first weeks.</p>
+      <p>But it is still too early to know if these rules really improve young people's well-being.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s19" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">19</span><h3>Conclusion</h3><a class="open" href="./#19">Open slide</a></div>
+    <div class="say">
+      <p>To conclude: social media is a tool. What it does to us depends on how, and how much, we use it.</p>
+      <p>We should use it to connect, to learn, and to build a business or a career. Most of the harm comes from heavy, uncontrolled use, so protect your sleep and your privacy, and check before you share.</p>
+      <p>One more thing: we found no national survey about how young people in Iraq use social media. A study at our university could help fill that gap.</p>
+      <p>As the American Psychological Association says, social media is "not inherently beneficial or harmful". The choice is ours.</p>
+    </div>
+  </article>
+
+  <article class="sl" id="s20" data-who="Mubin Nawzad" data-side="mid">
+    <div class="hd"><span class="no">20</span><h3>Thank you</h3><a class="open" href="./#20">Open slide</a></div>
+    <div class="say">
+      <p>Thank you for listening. We are happy to answer your questions.</p>
+    </div>
+  </article>
+
+  <section class="qa" id="questions">
+    <h2>Questions you might get</h2>
+    <p>Short answers, all backed by the slides. Anyone in the group can answer.</p>
+    <details><summary>Should young people stop using social media?</summary><p>No. The studies show that using it less, for example about 30 minutes a day, helps a little, but quitting is not needed. What matters most is how we use it and that it doesn't take our sleep.</p></details>
+    <details><summary>Does social media cause depression?</summary><p>It is not proven. Heavy use is linked to more depression and anxiety symptoms, but the US National Academies found not enough evidence that social media is the cause. It may also be that people who already feel bad use it more.</p></details>
+    <details><summary>Why don't you have numbers for the Kurdistan Region?</summary><p>We could not find any published data for the Kurdistan Region, and no national survey of young people in Iraq. That is why we used Iraq's internet and advertising figures, and why we suggest a study at our university.</p></details>
+    <details><summary>Which platform reaches the most people in Iraq?</summary><p>YouTube. Its ads can reach about 55 percent of Iraq's population, then Instagram at about 45 percent, and Facebook and Snapchat at about 40 percent.</p></details>
+    <details><summary>What is the most important advice from your seminar?</summary><p>Keep the phone out of bed and protect your sleep, check before you share, and turn on two-factor authentication.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p>All numbers come from the sources listed on the last slide of the presentation.</p>
+</footer>
+
+<script>
+{
+  const WPM = 130;
+  const cards = [...document.querySelectorAll('.sl')];
+  const parts = [...document.querySelectorAll('.part')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const words = el => el.querySelector('.say').textContent.trim().split(/\s+/).length;
+  const mins = w => { const m = Math.max(1, Math.round(w / WPM * 2) / 2); return 'about ' + m + ' min'; };
+  const total = {};
+  let all = 0;
+  cards.forEach(c => { const w = words(c); all += w; total[c.dataset.who] = (total[c.dataset.who] || 0) + w; });
+  chips.forEach(ch => {
+    const f = ch.dataset.f;
+    ch.querySelector('small').textContent = mins(f === 'all' ? all : (total[f] || 0));
+  });
+  const keys = {yousif:'Yousif Yaqoob', shahzad:'Shahzad Imad', haval:'Haval Maqsood', darbast:'Darbast Haji Abdullah', mubin:'Mubin Nawzad'};
+  const show = f => {
+    chips.forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.f === f)));
+    cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.who !== f));
+    parts.forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.who !== f));
+  };
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    show(ch.dataset.f);
+    const key = Object.keys(keys).find(k => keys[k] === ch.dataset.f);
+    try { history.replaceState(null, '', key ? '#' + key : location.pathname); } catch (e) {}
+  }));
+  const h = (location.hash || '').slice(1).toLowerCase();
+  if (keys[h]) show(keys[h]);
+}
+</script>
+</body>
+</html>
