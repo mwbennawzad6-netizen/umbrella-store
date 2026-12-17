@@ -25,13 +25,13 @@ button{font:inherit;cursor:pointer}
 <style>
 #top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,3vw);color:var(--paper);background:var(--navy);position:relative;z-index:5}
 #top .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-#top .brand i{color:var(--amber)}
+#top .brand img{height:28px;width:auto;background:var(--paper);border-radius:6px;padding:2px}
 #who{font-size:14px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #prog{height:4px;background:var(--navy2);position:relative;z-index:5}
 #bar{display:block;height:100%;width:7.14%;background:var(--amber);transition:width .8s var(--ease);box-shadow:0 0 12px var(--amber)}
 </style>
 <header id="top">
-  <div class="brand"><i class="fa-solid fa-star" aria-hidden="true"></i> گرنگی ڕازیبوونی کڕیار</div>
+  <div class="brand"><img src="epu-logo.png" alt="" width="20" height="28"> گرنگی ڕازیبوونی کڕیار</div>
   <div id="who">پێشکەشکەر: یوسف یەعقوب</div>
 </header>
 <div id="prog"><span id="bar"></span></div>
@@ -93,6 +93,9 @@ h2{font-size:clamp(26px,3.4vw,44px);font-weight:800}
 <!-- 1 · Cover -->
 <style>
 .cv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.uni{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.uni img{height:clamp(70px,7.5vw,104px);width:auto;background:var(--paper);border-radius:18px;padding:8px 10px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.uni .eb{font-size:clamp(14px,1.3vw,17px)}
 .cover h1{font-size:clamp(36px,5.2vw,70px);font-weight:800;line-height:1.35;color:var(--paper)}
 .cover .meta{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,90px);margin-top:clamp(6px,1.6vw,20px)}
 .lbl{font-size:14px;font-weight:700;color:var(--amber);margin-bottom:6px}
@@ -114,7 +117,7 @@ h2{font-size:clamp(26px,3.4vw,44px);font-weight:800}
   <div class="deco"><div class="orb" style="width:520px;height:520px;top:-180px;left:-160px"></div><div class="ring" style="width:260px;height:260px;bottom:-110px;right:8%"></div></div>
   <div class="in cv">
     <div>
-      <p class="eb a">زانکۆی پۆلیتەکنیکی هەولێر · قۆناغی یەکەم</p>
+      <div class="uni a"><img src="epu-logo.png" alt="لۆگۆی زانکۆی پۆلیتەکنیکی هەولێر" width="69" height="96"><p class="eb">زانکۆی پۆلیتەکنیکی هەولێر · قۆناغی یەکەم</p></div>
       <h1 class="split" data-i="1">گرنگی ڕازیبوونی کڕیار</h1>
       <div class="meta">
         <div class="a" style="--i:9"><p class="lbl">ئامادەکردنی</p>
@@ -455,13 +458,15 @@ h2{font-size:clamp(26px,3.4vw,44px);font-weight:800}
 .ty .sub{color:var(--amber);font-size:clamp(18px,2vw,24px)}
 .ty .ppl{color:var(--mist);font-size:clamp(15px,1.5vw,18px);margin-top:12px}
 .ty .sup{color:var(--amber);font-weight:700;font-size:16px}
+.tylogo{height:clamp(64px,6.5vw,88px);width:auto;background:var(--paper);border-radius:16px;padding:7px 9px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 </style>
 <section class="slide dark ty" data-who="موبین نەوزاد" aria-label="سلایدی ١٤">
   <div class="deco"><div class="orb" style="width:520px;height:520px;top:-200px;right:-160px"></div><div class="ring" style="width:240px;height:240px;bottom:-90px;left:8%"></div></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="in">
-    <div class="stars" aria-label="پێنج ئەستێرە"><i class="fa-solid fa-star" style="--i:0" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:1" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:2" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:3" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:4" aria-hidden="true"></i></div>
+    <img class="tylogo z" src="epu-logo.png" alt="لۆگۆی زانکۆی پۆلیتەکنیکی هەولێر" width="58" height="80" style="--i:0">
+    <div class="stars" aria-label="پێنج ئەستێرە"><i class="fa-solid fa-star" style="--i:1" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:2" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:3" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:4" aria-hidden="true"></i><i class="fa-solid fa-star" style="--i:5" aria-hidden="true"></i></div>
     <h2 class="split" data-i="5">سوپاس بۆ گوێگرتنتان</h2>
     <p class="sub a" style="--i:10">ئامادەین بۆ وەڵامدانەوەی پرسیارەکانتان</p>
     <p class="ppl a" style="--i:12">یوسف یەعقوب · شهزاد عیماد · هەڤاڵ مەقسود · دەربەست حاجی عبداللە · موبین نەوزاد</p>
