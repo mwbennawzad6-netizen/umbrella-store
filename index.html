@@ -326,6 +326,10 @@ const PRODUCTS = [
     price: 10000, left: 5, game: "Resident Evil", photo: "resident-evil-wesker-sunglasses.jpg",
     desc: "Sunglasses like the ones worn by Albert Wesker in Resident Evil.", desc_ku: "چاویلکەکەی کارەکتەری ئەلبێرت وێسکەر لە یاری رێزیدنت ئیڤڵ.", desc_ar: "نظارة شمسية مثل نظارة شخصية ألبرت ويسكر في ريزدنت إيفل.",
     inStock: true },
+  { name: "Red Dead Redemption Wallet – Arthur Morgan (Style 1)", name_ku: "جزدانی یاری رێد دێد، کارەکتەری ئارثەر مۆرگان – ستایلی ١", name_ar: "محفظة ريد ديد ريدمبشن – آرثر مورغان (الشكل 1)",
+    price: 10000, left: 2, game: "Red Dead Redemption", photo: "red-dead-arthur-morgan-wallet-1.jpg",
+    desc: "Red Dead Redemption wallet with Arthur Morgan, style 1. Full-quality leather.", desc_ku: "جزدانی یاری رێد دێد بە وێنەی کارەکتەری ئارثەر مۆرگان، ستایلی ١. جڵدی فوول کوالێتی.", desc_ar: "محفظة لعبة ريد ديد ريدمبشن بصورة آرثر مورغان، الشكل 1. جلد بجودة كاملة.",
+    inStock: true },
 ];
 /* ================================================================ */
 {
@@ -464,6 +468,7 @@ function openView(row){
   $('#dOrders').innerHTML=!out&&p.opts.length>1?p.opts.map(o=>{const l=waLink(o.left===0?t.again(nm+' – '+optName(o)):t.order(nm+' – '+optName(o),money(o.price)));return l?`<a class="btn wab" href="${esc(l)}" target="_blank" rel="noopener">${esc(t.orderWa)}: ${esc(optName(o))} – ${esc(money(o.price))}</a>`:''}).join(''):'';
   if(!$('#dlg').open)$('#dlg').showModal();
 }
+function showChip(){const c=$('#chips'),o=c&&c.querySelector('.chip.on');if(!o)return;const a=o.getBoundingClientRect(),r=c.getBoundingClientRect();c.scrollBy({left:(a.left+a.width/2)-(r.left+r.width/2)})}
 function count(){const tr=$('#track'),n=tr.children.length,i=Math.round(tr.scrollLeft/(tr.clientWidth||1));$('#gCount').textContent=`${Math.min(i+1,n)} / ${n}`}
 function go(d){const tr=$('#track');tr.scrollTo({left:tr.scrollLeft+d*tr.clientWidth,behavior:'smooth'})}
 
@@ -506,8 +511,8 @@ document.addEventListener('click',e=>{
   const t=e.target;let b;
   if(b=t.closest('[data-lang]'))return setLang(b.dataset.lang);
   if(b=t.closest('[data-open]'))return openView(Number(b.dataset.open));
-  if(b=t.closest('[data-cat]')){cat=b.dataset.cat;return render()}
-  if(b=t.closest('[data-go]')){cat=b.dataset.go;render();return $('#shop').scrollIntoView()}
+  if(b=t.closest('[data-cat]')){cat=b.dataset.cat;render();return showChip()}
+  if(b=t.closest('[data-go]')){cat=b.dataset.go;render();showChip();return $('#shop').scrollIntoView()}
   if(t.id==='dlg')t.close();
 });
 $('#dClose').addEventListener('click',()=>$('#dlg').close());
